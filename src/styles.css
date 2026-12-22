@@ -1,0 +1,2482 @@
+/* ==========================================================================
+   Lucas Angelucci · estilos
+   Idea: la tapa de una partitura de tango de los años 20, sobre papel crema.
+   Letra: Piazzolla (Huerta Tipográfica, Argentina) y Josefin Sans para rótulos.
+   Los detalles tangueros se prenden desde la botonera (ver «Detalles tangueros», al final).
+   ========================================================================== */
+
+:root {
+  --serif: 'Piazzolla Variable', Georgia, 'Times New Roman', serif;
+  --rotulo: 'Josefin Sans Variable', 'Trebuchet MS', sans-serif;
+
+  --ancho: 1240px;
+  --margen: clamp(1.1rem, 4vw, 2.75rem);
+  --radio: 3px;
+
+  /* Paleta «Papel» (la de entrada) */
+  --fondo: #f4ede1;
+  --fondo-2: #ebe1cf;
+  --tinta: #1d1915;
+  --suave: #5f554b;
+  --acento: #b23a22;
+  --acento-tinta: #fff8ee;
+  --oro: #a5823f;
+  --linea: rgb(29 25 21 / 0.16);
+  --oscuro: #1d1915;
+  --sobre-oscuro: #f4ede1;
+  --sobre-oscuro-suave: #c9bba6;
+  --acento-oscuro: #e0806a;
+
+  /* Colores del fileteado (guardas, esquineros, remates) */
+  --f-hoja: var(--oro);
+  --f-brillo: var(--fondo);
+  --f-fino: var(--oro);
+  --f-piedra: var(--acento);
+  --f-perla: var(--acento);
+  --f-marco: var(--oro);
+
+  /* Formas para máscaras y fondos: el rulo del firulete y el grano de la pared a la cal. */
+  --rulo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 13'%3E%3Cpath d='M0 11.5H5C10.5 11.5 14.5 9 14.5 5.5C14.5 2.6 12.4 1 10.4 1.4C8.3 1.8 7.6 4 8.6 5.4C9.5 6.6 11.4 6.3 11.7 4.9' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  --cal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.008' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.38 0 0 0 0 0.3 0.16 0 0 0 -0.05'/%3E%3C/filter%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.27 0 0 0 0 0.2 0.16 0 0 0 -0.045'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+[data-paleta='farol'] {
+  --fondo: #14161c;
+  --fondo-2: #1c1f28;
+  --tinta: #efe6d4;
+  --suave: #b2a793;
+  --acento: #e8a13a;
+  --acento-tinta: #14161c;
+  --oro: #c9a45c;
+  --linea: rgb(239 230 212 / 0.15);
+  --oscuro: #0b0c10;
+  --sobre-oscuro: #efe6d4;
+  --sobre-oscuro-suave: #b2a793;
+  --acento-oscuro: #e8a13a;
+}
+
+[data-paleta='conventillo'] {
+  --fondo: #f7f4ec;
+  --fondo-2: #e3ebe2;
+  --tinta: #182622;
+  --suave: #4a5a54;
+  --acento: #c0392b;
+  --acento-tinta: #fffaf2;
+  --oro: #2f6b4f;
+  --linea: rgb(24 38 34 / 0.16);
+  --oscuro: #1f3d33;
+  --sobre-oscuro: #f7f4ec;
+  --sobre-oscuro-suave: #c4d4c9;
+  --acento-oscuro: #f2b8a8;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--tinta);
+  font-family: var(--serif);
+  font-size: clamp(1.03rem, 0.98rem + 0.25vw, 1.14rem);
+  line-height: 1.62;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--acento);
+}
+
+:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 500;
+  line-height: 1.12;
+  margin: 0 0 0.6em;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0 0 1em;
+  text-wrap: pretty;
+}
+
+.contenedor {
+  width: min(100% - 2 * var(--margen), var(--ancho));
+  margin-inline: auto;
+}
+
+.saltar {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  background: var(--tinta);
+  color: var(--fondo);
+  font-family: var(--rotulo);
+}
+
+.saltar:focus {
+  top: 1rem;
+}
+
+/* Texto solo para lectores de pantalla */
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.pagina:focus {
+  outline: none;
+}
+
+.rotulo {
+  font-family: var(--rotulo);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--suave);
+  margin: 0 0 0.9rem;
+}
+
+.seccion {
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+/* Títulos ------------------------------------------------------------------ */
+
+.titulo {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.6rem);
+  font-weight: 450;
+  letter-spacing: -0.01em;
+}
+
+.titulo-pagina {
+  font-size: clamp(2.5rem, 1.8rem + 3.5vw, 4.6rem);
+  font-weight: 400;
+  margin-bottom: 0.3em;
+}
+
+.compas {
+  display: none;
+}
+
+/* Botones y enlaces -------------------------------------------------------- */
+
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.6rem;
+}
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.9rem;
+  padding: 0.7rem 1.3rem 0.55rem;
+  border: 1px solid var(--acento);
+  border-radius: var(--radio);
+  background: var(--acento);
+  color: var(--acento-tinta);
+  font-family: var(--rotulo);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.boton:hover {
+  background: transparent;
+  color: var(--acento);
+}
+
+.boton-borde {
+  background: transparent;
+  border-color: var(--tinta);
+  color: var(--tinta);
+}
+
+.boton-borde:hover {
+  background: var(--tinta);
+  color: var(--fondo);
+}
+
+.boton-claro {
+  background: var(--sobre-oscuro);
+  border-color: var(--sobre-oscuro);
+  color: var(--oscuro);
+}
+
+.boton-claro:hover {
+  background: transparent;
+  color: var(--sobre-oscuro);
+}
+
+.boton-borde-claro {
+  background: transparent;
+  border-color: var(--sobre-oscuro-suave);
+  color: var(--sobre-oscuro);
+}
+
+.boton-borde-claro:hover {
+  background: var(--sobre-oscuro);
+  color: var(--oscuro);
+}
+
+.enlace-flecha {
+  position: relative;
+  display: inline-block;
+  margin-top: 1.4rem;
+  font-family: var(--rotulo);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 0.15rem;
+}
+
+.enlace-flecha::after {
+  content: ' →';
+}
+
+.enlace-chico {
+  font-family: var(--rotulo);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--suave);
+  text-decoration: none;
+}
+
+.enlace-chico:hover {
+  color: var(--acento);
+}
+
+/* Cabecera ----------------------------------------------------------------- */
+
+.cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--fondo);
+  border-bottom: 1px solid var(--linea);
+  transition: background-color 0.3s;
+}
+
+.cabecera-fila {
+  width: min(100% - 2 * var(--margen), var(--ancho));
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 4.2rem;
+}
+
+.cabecera-nombre {
+  font-size: 1.3rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.menu ul {
+  display: flex;
+  gap: clamp(0.9rem, 1.6vw, 1.6rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu a {
+  display: block;
+  padding: 0.5rem 0 0.35rem;
+  font-family: var(--rotulo);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.menu a[aria-current='page'] {
+  color: var(--acento);
+  border-bottom-color: var(--acento);
+}
+
+.cabecera-boton {
+  display: none;
+  min-height: 2.6rem;
+  padding: 0.5rem 1rem 0.35rem;
+  border: 1px solid var(--tinta);
+  border-radius: var(--radio);
+  background: transparent;
+  color: var(--tinta);
+  font-family: var(--rotulo);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+@media (max-width: 1099px) {
+  .cabecera-fila {
+    flex-wrap: wrap;
+    gap: 0 1rem;
+  }
+
+  .cabecera-boton {
+    display: block;
+  }
+
+  .menu {
+    display: none;
+    width: 100%;
+    padding-bottom: 1rem;
+  }
+
+  .cabecera.esta-abierta .menu {
+    display: block;
+  }
+
+  .menu ul {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .menu a {
+    padding: 0.8rem 0 0.65rem;
+    font-size: 0.95rem;
+    border-bottom: 1px solid var(--linea);
+  }
+
+  .menu a[aria-current='page'] {
+    border-bottom-color: var(--linea);
+  }
+}
+
+/* Fotos -------------------------------------------------------------------- */
+
+.foto {
+  margin: 0;
+}
+
+.foto-marco {
+  --fondo-foto: var(--fondo);
+  position: relative;
+  display: block;
+  padding: clamp(6px, 1vw, 10px);
+  border: 1px solid var(--oro);
+  background: var(--fondo-foto);
+}
+
+.foto-marco img {
+  width: 100%;
+  transition: filter 0.4s;
+}
+
+.foto figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.88rem;
+  font-style: italic;
+  color: var(--suave);
+}
+
+/* Fileteado: piezas de los adornos (Filete.jsx). Cada color es una variable. */
+.f-hoja {
+  fill: var(--f-hoja);
+}
+
+.f-brillo {
+  fill: var(--f-brillo);
+  opacity: 0.72;
+}
+
+.f-fino {
+  fill: var(--f-fino);
+}
+
+.f-piedra {
+  fill: var(--f-piedra);
+}
+
+.f-perla {
+  fill: var(--f-perla);
+}
+
+.f-luz {
+  fill: #fff;
+  opacity: 0.36;
+}
+
+.f-sombra {
+  fill: #000;
+  opacity: 0.24;
+}
+
+.f-destello {
+  fill: #fff;
+  opacity: 0.85;
+}
+
+.f-tapa {
+  fill: var(--fondo-foto, var(--fondo));
+}
+
+.f-marco {
+  fill: none;
+  stroke: var(--f-marco);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Esquineros de fileteado: medidas en píxeles, porque tienen que calzar con el borde del marco.
+   La capa ocupa todo el marco sin tomar lugar (también dentro de una grilla, como en el pie). */
+.esquinas {
+  display: none;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.esquina {
+  position: absolute;
+  width: calc(72px * var(--esq, 1));
+  height: calc(72px * var(--esq, 1));
+  overflow: visible;
+  pointer-events: none;
+}
+
+.esquina.arriba-izq {
+  top: -1px;
+  left: -1px;
+}
+
+.esquina.arriba-der {
+  top: -1px;
+  right: -1px;
+  transform: scaleX(-1);
+}
+
+.esquina.abajo-izq {
+  bottom: -1px;
+  left: -1px;
+  transform: scaleY(-1);
+}
+
+.esquina.abajo-der {
+  bottom: -1px;
+  right: -1px;
+  transform: scale(-1, -1);
+}
+
+/* Guarda ------------------------------------------------------------------- */
+
+.guarda {
+  display: flex;
+  align-items: center;
+}
+
+.guarda::before,
+.guarda::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--linea);
+}
+
+.guarda svg {
+  display: none;
+  flex: none;
+  width: clamp(210px, 26vw, 280px);
+  height: auto;
+}
+
+/* Remate: el corazón de la guarda, al final de un texto largo. */
+.remate {
+  display: none;
+  justify-content: center;
+  margin-top: 2.2rem;
+}
+
+.remate svg {
+  width: 150px;
+  height: auto;
+}
+
+/* Portada (inicio) --------------------------------------------------------- */
+
+.portada {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+  padding-block: clamp(2rem, 5vw, 4.5rem);
+}
+
+.portada-foto {
+  max-width: 470px;
+  justify-self: end;
+  width: 100%;
+}
+
+.portada-oficios {
+  color: var(--acento);
+  font-weight: 600;
+}
+
+.cartel {
+  position: relative;
+}
+
+.portada-nombre {
+  font-size: clamp(3.1rem, 1.6rem + 6.2vw, 7.4rem);
+  font-weight: 380;
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+  margin: 0 0 1.6rem;
+}
+
+.portada-nombre span {
+  display: block;
+}
+
+.portada-apellido {
+  font-style: italic;
+  font-weight: 330;
+  padding-left: 0.5em;
+}
+
+.portada-presentacion {
+  max-width: 34rem;
+  font-size: 1.15em;
+  color: var(--suave);
+}
+
+/* Lo último ---------------------------------------------------------------- */
+
+.ahora {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+}
+
+/* Banda oscura (dúo) ------------------------------------------------------- */
+
+.banda-oscura {
+  background: var(--oscuro);
+  color: var(--sobre-oscuro);
+  padding-block: clamp(3rem, 7vw, 5.5rem);
+}
+
+.banda-oscura .rotulo {
+  color: var(--sobre-oscuro-suave);
+}
+
+.banda-oscura .foto-marco {
+  --fondo-foto: var(--oscuro);
+}
+
+.banda-oscura a:hover {
+  color: var(--acento-oscuro);
+}
+
+.duo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.duo-video {
+  margin: 0;
+}
+
+.duo-video figcaption {
+  margin-top: 0.7rem;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--sobre-oscuro-suave);
+}
+
+.duo-lema {
+  font-size: 1.25em;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.duo-estreno {
+  padding-top: 1rem;
+  border-top: 1px solid rgb(255 255 255 / 0.16);
+  font-size: 0.95em;
+  color: var(--sobre-oscuro-suave);
+}
+
+.duo-estreno strong {
+  font-weight: 550;
+  color: var(--sobre-oscuro);
+}
+
+/* Suite -------------------------------------------------------------------- */
+
+.suite {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.suite-tapa {
+  width: 100%;
+  max-width: 440px;
+  justify-self: end;
+  box-shadow: 0 18px 40px -22px rgb(0 0 0 / 0.55);
+}
+
+.suite-subtitulo {
+  font-style: italic;
+  color: var(--suave);
+  margin-top: -0.6rem;
+}
+
+.suite-pagina {
+  padding-bottom: 1rem;
+}
+
+.movimientos {
+  margin: 1.4rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--linea);
+}
+
+.movimientos li {
+  display: grid;
+  grid-template-columns: 2.6rem 1fr auto;
+  align-items: baseline;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--linea);
+}
+
+.movimiento-numero {
+  font-family: var(--rotulo);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  color: var(--acento);
+}
+
+.movimiento-nombre {
+  font-size: 1.2em;
+  font-style: italic;
+}
+
+.movimiento-duracion {
+  font-family: var(--rotulo);
+  font-size: 0.85rem;
+  color: var(--suave);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tarjetas de proyecto ----------------------------------------------------- */
+
+/* Las tarjetas usan subgrid: rótulos, títulos y textos quedan a la misma altura en toda la fila,
+   aunque un rótulo ocupe dos líneas. */
+.grilla-proyectos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 1.25rem;
+}
+
+.tarjeta-proyecto {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  align-content: start;
+  padding: 1.5rem 1.4rem 1.2rem;
+  border: 1px solid var(--linea);
+  border-top: 3px solid var(--acento);
+  background: var(--fondo-2);
+  text-decoration: none;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+a.tarjeta-proyecto:hover {
+  color: inherit;
+  border-color: var(--oro);
+  border-top-color: var(--acento);
+}
+
+.tarjeta-proyecto.sin-rotulo {
+  grid-row: span 2;
+}
+
+.tarjeta-proyecto h3 {
+  font-size: 1.45rem;
+}
+
+.tarjeta-proyecto p:last-child {
+  margin: 0;
+  color: var(--suave);
+}
+
+/* Tira de tapas (inicio) --------------------------------------------------- */
+
+.tira-tapas {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tira-tapas li,
+.tira-tapas a {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+}
+
+.tira-tapas a {
+  text-decoration: none;
+}
+
+.tira-tapas .tapa {
+  margin-bottom: 0.6rem;
+  transition: transform 0.25s;
+}
+
+.tira-tapas a:hover .tapa {
+  transform: translateY(-3px);
+}
+
+.tira-titulo {
+  display: block;
+  font-style: italic;
+  line-height: 1.25;
+}
+
+.tira-datos {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--suave);
+}
+
+/* Clases y contacto (inicio) ----------------------------------------------- */
+
+.clases-inicio {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 36rem);
+  gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 0;
+}
+
+.contacto-cartel {
+  position: relative;
+  max-width: 48rem;
+  margin-inline: auto;
+  padding: clamp(2rem, 5vw, 3.2rem) clamp(1.4rem, 5vw, 3.5rem);
+  border: 1px solid var(--linea);
+  background: var(--fondo-2);
+  text-align: center;
+}
+
+.contacto-cartel .titulo {
+  justify-content: center;
+}
+
+.contacto-cartel > p:not(.rotulo) {
+  max-width: 34rem;
+  margin-inline: auto;
+}
+
+.contacto-cartel .botones {
+  justify-content: center;
+}
+
+.contacto-correo {
+  display: inline-block;
+  margin-top: 0.4rem;
+  font-size: clamp(1.3rem, 1rem + 1.2vw, 1.9rem);
+  font-style: italic;
+  overflow-wrap: anywhere;
+}
+
+.cierre-correo {
+  display: block;
+  margin-bottom: 1.3rem;
+  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.45rem);
+  font-style: italic;
+  overflow-wrap: anywhere;
+}
+
+/* Encabezado de páginas interiores ---------------------------------------- */
+
+.encabezado-pagina {
+  padding-top: clamp(2.2rem, 6vw, 4.5rem);
+}
+
+.bajada {
+  max-width: 44rem;
+  font-size: 1.15em;
+  color: var(--suave);
+}
+
+.encabezado-pagina .guarda {
+  margin-top: 1.5rem;
+}
+
+.texto {
+  max-width: 40rem;
+}
+
+.dos-columnas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+/* Biografía ---------------------------------------------------------------- */
+
+.bio {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-block: clamp(2rem, 4vw, 3rem) clamp(2.5rem, 5vw, 4rem);
+}
+
+.bio-lateral {
+  display: grid;
+  gap: 2rem;
+  align-content: start;
+}
+
+.lista-datos {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--linea);
+}
+
+.lista-datos li {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--linea);
+}
+
+.lista-datos strong {
+  font-weight: 550;
+}
+
+.lista-datos span,
+.lista-datos a {
+  color: var(--suave);
+}
+
+.lista-datos em {
+  font-family: var(--rotulo);
+  font-style: normal;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--acento);
+}
+
+.foto-ancha {
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+/* Atípico Dúo -------------------------------------------------------------- */
+
+.duo-pagina {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  padding-block: clamp(2rem, 4vw, 3rem);
+}
+
+.duo-fotos {
+  display: grid;
+  gap: 2rem;
+  align-content: start;
+}
+
+.duo-fotos .foto:last-child {
+  max-width: 70%;
+  justify-self: end;
+}
+
+.integrantes {
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.integrantes li {
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--linea);
+}
+
+.integrantes span {
+  color: var(--suave);
+  font-style: italic;
+}
+
+.aviso {
+  padding: 0.9rem 1.1rem;
+  border-left: 3px solid var(--acento);
+  background: var(--fondo-2);
+}
+
+.recorrido {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recorrido li {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.9rem 0 0.9rem 1.3rem;
+  border-left: 1px solid var(--oro);
+  position: relative;
+}
+
+.recorrido li::before {
+  content: '';
+  position: absolute;
+  left: -5px;
+  top: 1.25rem;
+  width: 9px;
+  height: 9px;
+  background: var(--acento);
+  transform: rotate(45deg);
+}
+
+.recorrido-fecha {
+  font-family: var(--rotulo);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--suave);
+}
+
+.recorrido li > span:last-child {
+  color: var(--suave);
+}
+
+/* Proyectos ---------------------------------------------------------------- */
+
+.lista-proyectos {
+  padding-block: 1rem 2rem;
+}
+
+.proyecto {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 5vw, 4.5rem);
+  align-items: center;
+  padding-block: clamp(2rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--linea);
+}
+
+.proyecto:last-child {
+  border-bottom: 0;
+}
+
+.proyecto-nombre {
+  font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.4rem);
+  font-weight: 450;
+}
+
+.proyecto-medio {
+  max-width: 520px;
+  width: 100%;
+  justify-self: end;
+}
+
+.proyecto-disco {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 1rem;
+  align-items: center;
+  text-decoration: none;
+  font-style: italic;
+}
+
+.disco-enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  margin: 0.8rem 0 0;
+}
+
+.disco-enlaces a {
+  font-family: var(--rotulo);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--acento);
+}
+
+.grilla-teatro {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 2rem;
+}
+
+.obra {
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+}
+
+.obra .enlace-chico {
+  justify-self: start;
+  align-self: start;
+}
+
+.obra img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  margin-bottom: 1rem;
+  border: 1px solid var(--linea);
+  transition: filter 0.4s;
+}
+
+.obra h3 {
+  font-size: 1.4rem;
+  font-style: italic;
+}
+
+.obra p:not(.rotulo) {
+  color: var(--suave);
+}
+
+.obra .rotulo {
+  margin-bottom: 0.4rem;
+}
+
+.acompanamiento p {
+  max-width: 44rem;
+}
+
+/* Composición -------------------------------------------------------------- */
+
+.video-centrado {
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+.lista-obras {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--linea);
+}
+
+.fila-obra {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--linea);
+}
+
+.fila-obra h3 {
+  font-size: 1.25rem;
+  font-style: italic;
+  margin-bottom: 0.25rem;
+}
+
+.fila-obra p {
+  margin: 0;
+  color: var(--suave);
+}
+
+.fila-obra .enlace-chico {
+  white-space: nowrap;
+}
+
+.taller {
+  display: grid;
+  grid-template-columns: minmax(0, 0.6fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.taller .foto {
+  max-width: 380px;
+}
+
+/* Discos ------------------------------------------------------------------- */
+
+.grilla-discos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+  gap: 2.5rem 2rem;
+  padding-block: 2rem 4rem;
+}
+
+.disco {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: 1.2rem;
+  align-items: start;
+}
+
+.tapa {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  box-shadow: 0 10px 24px -16px rgb(0 0 0 / 0.6);
+}
+
+.tapa-tipografica {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.7rem;
+  background: var(--oscuro);
+  color: var(--sobre-oscuro);
+  border: 1px solid var(--oro);
+  outline: 1px solid var(--oro);
+  outline-offset: -6px;
+}
+
+.tapa-tipografica-anio {
+  font-family: var(--rotulo);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: var(--sobre-oscuro-suave);
+}
+
+.tapa-tipografica-titulo {
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.1;
+}
+
+.tapa-tipografica-artista {
+  font-family: var(--rotulo);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sobre-oscuro-suave);
+}
+
+.disco-datos {
+  font-family: var(--rotulo);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--acento);
+  margin-bottom: 0.3rem;
+}
+
+.disco-titulo {
+  font-size: 1.4rem;
+  font-style: italic;
+  margin-bottom: 0.15rem;
+}
+
+.disco-artista {
+  color: var(--suave);
+  margin-bottom: 0.6rem;
+}
+
+.disco-nota {
+  font-size: 0.95rem;
+}
+
+.disco-temas {
+  margin: 0;
+  padding-left: 1.3rem;
+  font-size: 0.95rem;
+  color: var(--suave);
+}
+
+/* Videos ------------------------------------------------------------------- */
+
+.video {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--oscuro);
+  overflow: hidden;
+}
+
+.video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-portada {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.video-portada img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s, filter 0.4s;
+}
+
+.video-portada:hover img {
+  transform: scale(1.03);
+}
+
+.video-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 3.8rem;
+  height: 3.8rem;
+  border-radius: 50%;
+  background: var(--acento);
+  color: var(--acento-tinta);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.35);
+  transition: transform 0.2s;
+}
+
+.video-portada:hover .video-play {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.grilla-videos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 2.2rem 1.6rem;
+}
+
+/* Video, título, datos y enlace alineados en toda la fila, aunque los títulos ocupen distinto. */
+.grilla-videos .tarjeta-video {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  align-content: start;
+}
+
+.tarjeta-video .enlace-chico {
+  justify-self: start;
+  align-self: start;
+}
+
+.tarjeta-video-titulo {
+  font-size: 1.2rem;
+  font-style: italic;
+  margin: 0.8rem 0 0.2rem;
+}
+
+.tarjeta-video-datos {
+  font-size: 0.92rem;
+  color: var(--suave);
+  margin-bottom: 0.4rem;
+}
+
+.video-elegido {
+  max-width: 960px;
+  padding-top: 2rem;
+}
+
+.video-elegido .tarjeta-video-titulo {
+  font-size: 1.6rem;
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.filtro {
+  min-height: 2.5rem;
+  padding: 0.45rem 0.95rem 0.3rem;
+  border: 1px solid var(--linea);
+  border-radius: 99px;
+  background: transparent;
+  color: var(--tinta);
+  font-family: var(--rotulo);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.filtro:hover {
+  border-color: var(--tinta);
+}
+
+.filtro[aria-pressed='true'] {
+  background: var(--tinta);
+  border-color: var(--tinta);
+  color: var(--fondo);
+}
+
+/* Clases ------------------------------------------------------------------- */
+
+.clases {
+  padding-block: 2rem 3rem;
+}
+
+.clases .titulo {
+  font-size: 1.6rem;
+  margin-top: 0.4rem;
+}
+
+.etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.etiquetas li {
+  padding: 0.35rem 0.8rem 0.25rem;
+  border: 1px solid var(--oro);
+  font-family: var(--rotulo);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+}
+
+.resenas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 1.5rem;
+}
+
+.resena {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  margin: 0;
+  padding: 1.6rem 1.6rem 1.3rem;
+  background: var(--fondo-2);
+  border-left: 3px solid var(--acento);
+}
+
+.resena p {
+  font-size: 1.12em;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.resena p::before {
+  content: '«';
+}
+
+.resena p::after {
+  content: '»';
+}
+
+.resena footer {
+  font-family: var(--rotulo);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--suave);
+}
+
+/* Contacto ----------------------------------------------------------------- */
+
+.contacto {
+  padding-block: 2rem 4rem;
+}
+
+.formulario {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.motivos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.motivos legend,
+.campo > span {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-family: var(--rotulo);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--suave);
+}
+
+.motivo input {
+  position: absolute;
+  opacity: 0;
+}
+
+.motivo span {
+  display: inline-block;
+  padding: 0.5rem 0.9rem 0.35rem;
+  border: 1px solid var(--linea);
+  border-radius: 99px;
+  font-family: var(--rotulo);
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.motivo input:checked + span {
+  background: var(--tinta);
+  border-color: var(--tinta);
+  color: var(--fondo);
+}
+
+.motivo input:focus-visible + span {
+  outline: 2px solid var(--acento);
+  outline-offset: 2px;
+}
+
+.campo input,
+.campo textarea {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  background: var(--fondo-2);
+  color: var(--tinta);
+  font: inherit;
+}
+
+.campo input:focus,
+.campo textarea:focus {
+  border-color: var(--tinta);
+}
+
+.formulario .boton {
+  justify-self: start;
+}
+
+.formulario-nota {
+  font-size: 0.9rem;
+  color: var(--suave);
+  margin: 0;
+}
+
+/* Pie ---------------------------------------------------------------------- */
+
+.pie {
+  margin-top: clamp(2rem, 5vw, 4rem);
+  background: var(--oscuro);
+  color: var(--sobre-oscuro);
+}
+
+.pie a {
+  text-decoration: none;
+}
+
+.pie a:hover {
+  color: var(--acento-oscuro);
+}
+
+.pie-contenido {
+  width: min(100% - 2 * var(--margen), var(--ancho));
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 2rem;
+  padding-block: 3rem 2rem;
+}
+
+.pie-nombre {
+  font-size: 1.8rem;
+  margin-bottom: 0.3rem;
+}
+
+.pie-lema {
+  color: var(--sobre-oscuro-suave);
+  font-style: italic;
+}
+
+.pie-correo {
+  font-style: italic;
+  border-bottom: 1px solid currentColor;
+}
+
+.pie-lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--rotulo);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.pie-lista li {
+  padding: 0.3rem 0;
+}
+
+.pie-legal {
+  width: min(100% - 2 * var(--margen), var(--ancho));
+  margin: 0 auto;
+  padding: 1rem 0 5.5rem;
+  border-top: 1px solid rgb(255 255 255 / 0.12);
+  font-family: var(--rotulo);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--sobre-oscuro-suave);
+}
+
+/* Botonera ----------------------------------------------------------------- */
+
+.botonera {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.6rem;
+  font-family: var(--rotulo);
+}
+
+.botonera-boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.8rem;
+  padding: 0.55rem 1rem 0.4rem;
+  border: 1px solid var(--oro);
+  border-radius: 99px;
+  background: var(--oscuro);
+  color: var(--sobre-oscuro);
+  font-family: var(--rotulo);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  box-shadow: 0 8px 24px -10px rgb(0 0 0 / 0.6);
+  cursor: pointer;
+}
+
+.botonera-boton svg {
+  color: var(--acento-oscuro);
+}
+
+.botonera-cuenta {
+  display: grid;
+  place-items: center;
+  min-width: 1.4rem;
+  height: 1.4rem;
+  padding-top: 0.15rem;
+  border-radius: 99px;
+  background: var(--acento-oscuro);
+  color: var(--oscuro);
+  font-size: 0.72rem;
+}
+
+.botonera-nuevo {
+  padding: 0.2rem 0.45rem 0.05rem;
+  border-radius: 99px;
+  background: var(--acento);
+  color: var(--acento-tinta);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+}
+
+.botonera-panel {
+  width: min(92vw, 410px);
+  max-height: min(80vh, 760px);
+  overflow-y: auto;
+  padding: 1.1rem 1.2rem 0;
+  border: 1px solid var(--oro);
+  border-radius: 6px;
+  background: var(--fondo);
+  color: var(--tinta);
+  box-shadow: 0 18px 50px -16px rgb(0 0 0 / 0.55);
+  overscroll-behavior: contain;
+}
+
+.botonera-cabeza {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.6rem;
+}
+
+.botonera-titulo {
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin: 0 0 0.2rem;
+}
+
+.botonera-ayuda {
+  font-family: var(--serif);
+  font-size: 0.88rem;
+  color: var(--suave);
+  margin: 0;
+}
+
+.botonera-cerrar {
+  align-self: start;
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 1px solid var(--linea);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--tinta);
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.botonera-grupo {
+  margin: 0;
+  padding: 0.8rem 0;
+  border: 0;
+  border-top: 1px solid var(--linea);
+}
+
+.botonera-grupo legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 0.5rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.botonera-opciones {
+  clear: both;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.botonera-probar {
+  width: 100%;
+  min-height: 2.7rem;
+  margin: 0.4rem 0 0.9rem;
+  border: 1px solid var(--acento);
+  border-radius: var(--radio);
+  background: var(--acento);
+  color: var(--acento-tinta);
+  font-family: var(--rotulo);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.botonera-probar:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.botonera-ver {
+  margin-left: auto;
+  padding: 0.35rem 0 0.15rem;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: none;
+  color: var(--suave);
+  font-family: var(--rotulo);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.botonera-ver:hover {
+  color: var(--acento);
+}
+
+/* La primera ronda va plegada: ya está elegida. */
+.botonera-ronda {
+  border-top: 1px solid var(--linea);
+}
+
+.botonera-ronda summary {
+  display: block;
+  padding: 0.9rem 0;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  list-style: none;
+  cursor: pointer;
+}
+
+.botonera-ronda summary::-webkit-details-marker {
+  display: none;
+}
+
+.botonera-ronda summary::before {
+  content: '';
+  display: inline-block;
+  width: 0.42rem;
+  height: 0.42rem;
+  margin: 0 0.7rem 0.12rem 0.1rem;
+  border-right: 1.5px solid;
+  border-bottom: 1.5px solid;
+  transform: rotate(-45deg);
+}
+
+.botonera-ronda[open] summary::before {
+  transform: rotate(45deg);
+}
+
+.botonera-resumen {
+  color: var(--acento);
+}
+
+.botonera-opcion input {
+  position: absolute;
+  opacity: 0;
+}
+
+.botonera-opcion span {
+  display: inline-block;
+  padding: 0.38rem 0.75rem 0.25rem;
+  border: 1px solid var(--linea);
+  border-radius: 99px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.botonera-opcion input:checked + span {
+  background: var(--tinta);
+  border-color: var(--tinta);
+  color: var(--fondo);
+}
+
+.botonera-opcion input:focus-visible + span {
+  outline: 2px solid var(--acento);
+  outline-offset: 2px;
+}
+
+.botonera-nota {
+  margin: 0.45rem 0 0;
+  font-family: var(--serif);
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--suave);
+}
+
+/* Las acciones quedan fijas al pie del panel mientras se recorre la lista. */
+.botonera-acciones {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  gap: 0.5rem;
+  margin-inline: -1.2rem;
+  padding: 0.8rem 1.2rem 1.1rem;
+  border-top: 1px solid var(--linea);
+  background: var(--fondo);
+}
+
+.botonera-acciones button {
+  flex: 1;
+  min-height: 2.5rem;
+  padding-inline: 0.5rem;
+  white-space: nowrap;
+  border: 1px solid var(--tinta);
+  border-radius: var(--radio);
+  background: transparent;
+  color: var(--tinta);
+  font-family: var(--rotulo);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.botonera-acciones button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* En el celular: un botón redondo que tapa poco, y el panel sube desde abajo a todo el ancho. */
+@media (max-width: 640px) {
+  .botonera {
+    right: max(0.75rem, env(safe-area-inset-right));
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+
+  .botonera-boton {
+    position: relative;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .botonera-boton svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .botonera-texto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .botonera-nuevo {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 0.8rem;
+    height: 0.8rem;
+    padding: 0;
+    overflow: hidden;
+    text-indent: 2rem;
+    border: 2px solid var(--fondo);
+  }
+
+  .botonera-cuenta {
+    position: absolute;
+    top: -0.4rem;
+    left: -0.4rem;
+  }
+
+  .botonera.esta-abierta .botonera-boton {
+    display: none;
+  }
+
+  .botonera-panel {
+    position: fixed;
+    inset: auto 0 0;
+    width: auto;
+    max-height: 78vh;
+    border-width: 1px 0 0;
+    border-radius: 14px 14px 0 0;
+  }
+
+  .botonera-acciones {
+    padding-bottom: max(1.1rem, env(safe-area-inset-bottom));
+  }
+}
+
+/* «Ver dónde»: el detalle elegido se marca un momento. */
+.senalado {
+  outline: 2px solid var(--acento);
+  outline-offset: 10px;
+  animation: senalado 2.6s ease-out forwards;
+}
+
+@keyframes senalado {
+  0%,
+  70% {
+    outline-color: var(--acento);
+  }
+
+  100% {
+    outline-color: transparent;
+  }
+}
+
+/* ==========================================================================
+   Detalles tangueros (se prenden desde la botonera; cada uno es un data-* en <html>)
+   ========================================================================== */
+
+/* Filetes en las esquinas de las fotos: marco de fileteado con banda de 22 px,
+   esquinas mordidas y una línea interior roja alrededor de la foto. */
+[data-esquinas='portada'] .foto.es-portada .esquinas,
+[data-esquinas='todas'] .foto .esquinas {
+  display: block;
+}
+
+[data-esquinas='portada'] .foto.es-portada .foto-marco,
+[data-esquinas='todas'] .foto .foto-marco {
+  padding: calc(22px * var(--esq, 1));
+}
+
+[data-esquinas='portada'] .foto.es-portada .foto-marco img,
+[data-esquinas='todas'] .foto .foto-marco img {
+  outline: 1px solid var(--f-piedra);
+  outline-offset: calc(4px * var(--esq, 1));
+}
+
+/* En pantallas grandes el retrato de la portada lleva el marco un poco más ancho. */
+@media (min-width: 1000px) {
+  .foto.es-portada {
+    --esq: 1.3;
+  }
+}
+
+/* Guardas de fileteado */
+[data-guardas='si'] .guarda svg {
+  display: block;
+}
+
+[data-guardas='si'] .guarda {
+  margin-block: 0.4rem;
+}
+
+/* Nombre en cartel: doble filete alrededor y esquinas con voluta */
+.cartel .esquinas {
+  display: none;
+}
+
+[data-cartel='si'] .cartel {
+  display: inline-block;
+  margin-bottom: 1.6rem;
+  padding: clamp(1.2rem, 3vw, 2rem) clamp(1.4rem, 4vw, 2.6rem) clamp(1rem, 2.5vw, 1.6rem);
+  border: 1px solid var(--oro);
+  outline: 1px solid var(--oro);
+  outline-offset: -7px;
+}
+
+[data-cartel='si'] .cartel .esquinas {
+  display: block;
+}
+
+[data-cartel='si'] .cartel .esquina {
+  width: clamp(30px, 4vw, 46px);
+  height: clamp(30px, 4vw, 46px);
+}
+
+[data-cartel='si'] .portada-nombre {
+  margin: 0;
+}
+
+/* Compás 2/4 junto a los títulos */
+[data-compas='si'] .compas {
+  display: inline-grid;
+  flex: none;
+  align-self: center;
+  font-family: var(--serif);
+  font-size: 0.42em;
+  font-weight: 700;
+  line-height: 0.82;
+  text-align: center;
+  color: var(--acento);
+  padding: 0.05em 0.3em 0.1em 0;
+  border-right: 1px solid var(--oro);
+}
+
+/* Fuelle de bandoneón: pliegues en zigzag debajo del menú y arriba del pie */
+.fuelle {
+  display: none;
+}
+
+[data-fuelle='si'] .fuelle {
+  display: block;
+  height: 11px;
+  background:
+    linear-gradient(135deg, var(--oscuro) 33%, transparent 33%) 0 0 / 14px 11px repeat-x,
+    linear-gradient(225deg, var(--oscuro) 33%, transparent 33%) 0 0 / 14px 11px repeat-x,
+    linear-gradient(var(--oro), var(--oro)) 0 0 / 100% 1px no-repeat;
+}
+
+[data-fuelle='si'] .pie .fuelle {
+  transform: scaleY(-1);
+  background:
+    linear-gradient(135deg, var(--fondo) 33%, transparent 33%) 0 0 / 14px 11px repeat-x,
+    linear-gradient(225deg, var(--fondo) 33%, transparent 33%) 0 0 / 14px 11px repeat-x,
+    linear-gradient(var(--oro), var(--oro)) 0 0 / 100% 1px no-repeat;
+}
+
+[data-fuelle='si'] .cabecera {
+  border-bottom: 0;
+}
+
+/* Títulos de marquesina */
+[data-titulos='marquesina'] :is(.titulo, .portada-nombre, .proyecto-nombre, .cabecera-nombre, .pie-nombre) {
+  font-family: var(--rotulo);
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+[data-titulos='marquesina'] .portada-nombre {
+  font-size: clamp(2.6rem, 1.2rem + 5.4vw, 6.2rem);
+  letter-spacing: 0.06em;
+}
+
+[data-titulos='marquesina'] .portada-apellido {
+  font-style: normal;
+  font-weight: 600;
+  padding-left: 0;
+}
+
+[data-titulos='marquesina'] .cabecera-nombre {
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+/* Letra capital en la biografía */
+[data-capital='si'] .bio-texto > p:first-child::first-letter {
+  float: left;
+  margin: 0.08em 0.12em 0 0;
+  font-size: 4.6em;
+  line-height: 0.8;
+  font-style: italic;
+  color: var(--acento);
+}
+
+/* Tono de las fotos */
+[data-tono='sepia'] :is(.foto-marco img, .obra img, .video-portada img) {
+  filter: sepia(0.6) saturate(0.85) contrast(1.04);
+}
+
+[data-tono='byn'] :is(.foto-marco img, .obra img, .video-portada img) {
+  filter: grayscale(1) contrast(1.06);
+}
+
+/* Firulete: en los enlaces con flecha, el subrayado se vuelve un filete que se pinta de izquierda
+   a derecha y termina en un rulo; en los enlaces dentro del texto, una línea ondulada. */
+[data-firulete='si'] :is(.texto, .bajada, .contacto-cartel, .pie) a:not(.boton):hover {
+  text-decoration-line: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: var(--acento);
+  text-decoration-thickness: 1.5px;
+}
+
+[data-firulete='si'] .enlace-flecha::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: -15px;
+  bottom: -1px;
+  height: 13px;
+  background: var(--acento);
+  -webkit-mask:
+    var(--rulo) right bottom / 16px 13px no-repeat,
+    linear-gradient(#000 0 0) left 0 bottom 0.75px / calc(100% - 11px) 1.5px no-repeat;
+  mask:
+    var(--rulo) right bottom / 16px 13px no-repeat,
+    linear-gradient(#000 0 0) left 0 bottom 0.75px / calc(100% - 11px) 1.5px no-repeat;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.45s ease-out;
+  pointer-events: none;
+}
+
+[data-firulete='si'] .enlace-flecha:hover {
+  border-bottom-color: transparent;
+}
+
+[data-firulete='si'] .enlace-flecha:hover::before {
+  clip-path: inset(0);
+}
+
+/* Segunda ronda ------------------------------------------------------------ */
+
+/* Cinta: los oficios de la portada en una cinta roja con puntas de cola de golondrina y dos filetes. */
+[data-cinta='si'] .portada-oficios span {
+  display: inline-block;
+  padding: 0.66em 2.2em 0.46em;
+  background:
+    linear-gradient(var(--acento-tinta) 0 0) 0 3px / 100% 1px no-repeat,
+    linear-gradient(var(--acento-tinta) 0 0) 0 calc(100% - 3px) / 100% 1px no-repeat,
+    var(--acento);
+  color: var(--acento-tinta);
+  white-space: nowrap;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.95em) 50%, 100% 100%, 0 100%, 0.95em 50%);
+}
+
+/* En el celular la cinta entra en una línea: menos aire entre letras y en las puntas. */
+@media (max-width: 420px) {
+  [data-cinta='si'] .portada-oficios span {
+    padding-inline: 1.6em;
+    letter-spacing: 0.09em;
+  }
+}
+
+/* Capital fileteada: la inicial en una tablita con doble filete y sombra de letrista. */
+[data-capital-fileteada='si'] .bio-texto > p:first-child::first-letter {
+  float: left;
+  margin: 0.05em 0.16em 0 0;
+  padding: 0.15em 0.2em 0.03em 0.17em;
+  border: 1px solid var(--f-marco);
+  background: var(--fondo-2);
+  box-shadow:
+    inset 0 0 0 0.06em var(--fondo-2),
+    inset 0 0 0 calc(0.06em + 1px) var(--f-piedra);
+  color: var(--acento);
+  font-size: 4.15em;
+  font-style: normal;
+  font-weight: 560;
+  line-height: 0.92;
+  text-shadow: 0.05em 0.05em 0 var(--f-hoja);
+}
+
+/* Remate al final de la biografía y del texto del dúo */
+[data-remate='si'] .remate {
+  display: flex;
+}
+
+/* Contacto en cartel: doble filete con esquinas mordidas y esquineros, como un letrero pintado. */
+[data-cartel-contacto='si'] .contacto-cartel {
+  padding: clamp(2.8rem, 6vw, 3.8rem) clamp(2.2rem, 6vw, 4rem);
+  border-color: var(--f-marco);
+  box-shadow:
+    inset 0 0 0 18px var(--fondo-2),
+    inset 0 0 0 19px var(--f-piedra);
+}
+
+[data-cartel-contacto='si'] .contacto-cartel .esquinas {
+  display: block;
+}
+
+/* Pie fileteado: el pie enmarcado como una tabla de carro, con el filete en colores claros. */
+[data-pie='si'] .pie {
+  --f-hoja: var(--sobre-oscuro);
+  --f-brillo: var(--oscuro);
+  --f-fino: var(--sobre-oscuro-suave);
+  --f-piedra: color-mix(in srgb, var(--acento) 82%, #fff);
+  --f-perla: color-mix(in srgb, var(--acento) 82%, #fff);
+  --f-marco: var(--sobre-oscuro-suave);
+  --fondo-foto: var(--oscuro);
+  padding-top: clamp(1.4rem, 4vw, 2.6rem);
+}
+
+/* Doble filete claro y piedras rojas, como los rubíes pintados de los carros. */
+[data-pie='si'] .pie-contenido {
+  position: relative;
+  padding: clamp(2.4rem, 5vw, 3.2rem) clamp(1.9rem, 5vw, 3.4rem);
+  border: 1px solid var(--f-marco);
+  box-shadow:
+    inset 0 0 0 18px var(--oscuro),
+    inset 0 0 0 19px var(--f-marco);
+}
+
+[data-pie='si'] .pie .esquinas {
+  display: block;
+}
+
+[data-pie='si'] .pie-legal {
+  border-top: 0;
+}
+
+/* Tercer color: las luces de las hojas y los filetes finos en amarillo o en celeste. */
+[data-tercer-color='oro'],
+[data-tercer-color='oro'] .pie {
+  --f-brillo: #f2c94c;
+  --f-fino: #d6a531;
+}
+
+[data-tercer-color='celeste'],
+[data-tercer-color='celeste'] .pie {
+  --f-brillo: #a3d0f0;
+  --f-fino: #6aa8d8;
+}
+
+:is([data-tercer-color='oro'], [data-tercer-color='celeste']) .f-brillo {
+  opacity: 0.95;
+}
+
+/* Filetes que se pintan: la guarda se abre desde la piedra y después corren las líneas. */
+[data-pintar='si'] :is(.guarda, .remate) svg {
+  clip-path: inset(0 50%);
+  transition: clip-path 1.2s cubic-bezier(0.55, 0, 0.25, 1);
+}
+
+[data-pintar='si'] :is(.guarda, .remate).pintada svg {
+  clip-path: inset(0);
+}
+
+[data-pintar='si'] .guarda::before,
+[data-pintar='si'] .guarda::after {
+  transform: scaleX(0);
+  transition: transform 0.9s cubic-bezier(0.55, 0, 0.25, 1) 0.75s;
+}
+
+[data-pintar='si'] .guarda::before {
+  transform-origin: right;
+}
+
+[data-pintar='si'] .guarda::after {
+  transform-origin: left;
+}
+
+[data-pintar='si'] .guarda.pintada::before,
+[data-pintar='si'] .guarda.pintada::after {
+  transform: none;
+}
+
+/* Botones de letrista: un filete fino por dentro, del color de la letra. */
+[data-letrista='si'] .boton {
+  padding-inline: 1.55rem;
+}
+
+[data-letrista='si'] .boton:not(:focus-visible) {
+  outline: 1px solid currentColor;
+  outline-offset: -5px;
+}
+
+/* Rombos: la piedra de las guardas delante de los rótulos y debajo de la página actual del menú. */
+[data-rombos='si'] .rotulo::before {
+  content: '';
+  display: inline-block;
+  width: 0.6em;
+  height: 0.6em;
+  margin-right: 0.8em;
+  background: var(--acento);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  vertical-align: 0.06em;
+}
+
+[data-rombos='si'] .banda-oscura .rotulo::before {
+  background: var(--acento-oscuro);
+}
+
+[data-rombos='si'][data-cinta='si'] .portada-oficios::before {
+  display: none;
+}
+
+[data-rombos='si'] .menu a[aria-current='page'] {
+  position: relative;
+  border-bottom-color: transparent;
+}
+
+[data-rombos='si'] .menu a[aria-current='page']::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -0.5rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--acento);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  transform: translateX(-50%);
+}
+
+@media (max-width: 1099px) {
+  [data-rombos='si'] .menu a[aria-current='page'] {
+    border-bottom-color: var(--linea);
+  }
+
+  [data-rombos='si'] .menu a[aria-current='page']::after {
+    left: auto;
+    right: 0.3rem;
+    bottom: 50%;
+    transform: translateY(50%);
+  }
+}
+
+/* Pared a la cal: grano fino y manchas grandes, muy suaves, sobre el fondo. */
+[data-cal='si'] body,
+[data-cal='si'] .cabecera {
+  background-image: var(--cal);
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 1000px) {
+  .tira-tapas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .portada,
+  .ahora,
+  .duo,
+  .suite,
+  .bio,
+  .dos-columnas,
+  .duo-pagina,
+  .proyecto,
+  .taller,
+  .clases-inicio {
+    grid-template-columns: 1fr;
+  }
+
+  /* En el celular el inicio es más corto: primero el nombre, después la foto. */
+  .portada {
+    padding-top: 1.6rem;
+    gap: 1.6rem;
+  }
+
+  .portada-texto {
+    order: -1;
+  }
+
+  .portada-foto {
+    justify-self: stretch;
+    max-width: none;
+  }
+
+  /* Cuadrada y bajando el encuadre, para que se vea el torso y no solo la cara. */
+  .portada-foto img {
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: 50% 82%;
+  }
+
+  .clases-foto {
+    max-width: 240px;
+  }
+
+  .portada-nombre {
+    margin-bottom: 1rem;
+  }
+
+  .suite-tapa,
+  .proyecto-medio {
+    justify-self: start;
+  }
+
+  .suite-tapa {
+    max-width: 320px;
+  }
+
+  .bio-lateral {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .bio-lateral figcaption {
+    display: none;
+  }
+
+  .pie-contenido {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .pie-contenido > div:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* En el celular el inicio muestra tres grupos (sin la tarjeta de teatro) y cuatro tapas en dos filas. */
+@media (max-width: 600px) {
+  .tarjeta-teatro {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .tira-tapas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tira-tapas li:nth-child(n + 5) {
+    display: none;
+  }
+
+  .disco {
+    grid-template-columns: 6.5rem 1fr;
+  }
+
+  .duo-fotos .foto:last-child {
+    max-width: 85%;
+  }
+
+  .fila-obra {
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Sin movimiento, las guardas ya están pintadas. */
+  [data-pintar='si'] :is(.guarda, .remate) svg {
+    clip-path: none;
+  }
+
+  [data-pintar='si'] .guarda::before,
+  [data-pintar='si'] .guarda::after {
+    transform: none;
+  }
+}
