@@ -5,3 +5,6 @@ dist/
 # material de referencia: el sitio no lo usa
 material/
 .claude/
+
+# capturas y registros de las pruebas de diseño
+.taste-skill/

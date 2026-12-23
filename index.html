@@ -1,19 +1,34 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-type="service">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Lucas Angelucci · piano, composición y tango</title>
-    <meta name="description" content="Lucas Angelucci, pianista, compositor, arreglador y docente de Buenos Aires. Tango con Atípico Dúo, Umbrales Quinteto, la suite «Un día en la vida», discos, videos y clases de piano." />
-    <meta name="theme-color" content="#f7f4ec" />
+    <title>Lucas Angelucci: pianista y compositor de tango en Buenos Aires</title>
+    <meta name="description" content="Pianista, compositor, arreglador y docente. Toca en Atípico Dúo y Umbrales Quinteto, compuso la suite «Un día en la vida» y da clases de piano en Balvanera." />
+    <meta name="theme-color" content="#f7f7f5" />
+    <meta name="page-type" content="service" />
+    <meta name="site-kind" content="other" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Lucas Angelucci · piano, composición y tango" />
-    <meta property="og:description" content="Pianista, compositor y docente. Atípico Dúo, Umbrales Quinteto, obra propia, discos, videos y clases de piano en Buenos Aires." />
+    <meta property="og:title" content="Lucas Angelucci, pianista y compositor de tango" />
+    <meta property="og:description" content="Atípico Dúo, Umbrales Quinteto, obra propia, música para teatro, discos, videos y clases de piano en Buenos Aires." />
     <meta property="og:locale" content="es_AR" />
     <meta property="og:image" content="https://sergiomartellotti.github.io/LucasAngelucci/img/retrato-puerta-ancho.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!-- Línea de taste-skill para la entrada de la portada: marca html.m-enter antes de pintar. -->
+    <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
   </head>
   <body>
+    <!--
+      Rediseño (rama rediseno), sorteado con taste-skill 2.5 y no elegido a gusto:
+      tipo de sitio: service (lo contratan: conciertos, arreglos, teatro, clases).
+      portada: split (se sortearon antes film y photo: el único fotograma de video deja a Lucas debajo del texto
+      y la foto a sangre pide 1920 px; la más grande que tenemos es de 1100).
+      paleta: card-pastels (fucsia: la luz de escena de las fotos del dúo y el título rosa de «Luz de mí»).
+      letras: Work Sans. menú: nav-centre. pie: footer-dark. cierre: close-photo. ritmo: dark-band.
+      botones: block. marca: ring. momentos: pinned-chapters (teatro) y word-highlight (clases).
+      La botonera «Arreglos» deja probar las otras opciones que salieron en cada sorteo.
+    -->
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

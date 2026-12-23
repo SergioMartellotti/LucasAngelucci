@@ -1,19 +1,20 @@
-import { useEffect, useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
+import Arreglos from './componentes/Arreglos.jsx';
 import Cabecera from './componentes/Cabecera.jsx';
-import Pie from './componentes/Pie.jsx';
-import Botonera from './componentes/Botonera.jsx';
-import { DetallesContexto, MOSTRAR_BOTONERA, useDetallesGuardados } from './detalles.js';
-import { useRuta } from './ruta.js';
+import Cierre from './componentes/Cierre.jsx';
+import { MOSTRAR_BOTONERA, useArreglos } from './arreglos.js';
 import { paginas } from './datos/sitio.js';
-import Inicio from './paginas/Inicio.jsx';
-import Biografia from './paginas/Biografia.jsx';
+import { textos } from './datos/textos.js';
+import { useRuta } from './ruta.js';
 import AtipicoDuo from './paginas/AtipicoDuo.jsx';
-import Proyectos from './paginas/Proyectos.jsx';
-import Composicion from './paginas/Composicion.jsx';
-import Discos from './paginas/Discos.jsx';
-import Videos from './paginas/Videos.jsx';
+import Biografia from './paginas/Biografia.jsx';
 import Clases from './paginas/Clases.jsx';
+import Composicion from './paginas/Composicion.jsx';
 import Contacto from './paginas/Contacto.jsx';
+import Discos from './paginas/Discos.jsx';
+import Inicio from './paginas/Inicio.jsx';
+import Proyectos from './paginas/Proyectos.jsx';
+import Videos from './paginas/Videos.jsx';
 
 const vistas = {
   '': Inicio,
@@ -33,12 +34,14 @@ export default function App() {
   const Vista = vistas[actual];
   const principal = useRef(null);
   const primeraCarga = useRef(true);
-  const { detalles, elegir, reiniciar, probarTodo } = useDetallesGuardados();
+  const { arreglos, elegir, volverAlSorteo } = useArreglos();
+  const quieto = arreglos.movimiento === 'quieto';
 
   // Al cambiar de página: arriba de todo, título de la pestaña y foco en el contenido.
-  useEffect(() => {
+  // Va antes que los efectos de las páginas, así una página puede bajar hasta un disco o un video (?d=, ?v=).
+  useLayoutEffect(() => {
     const nombre = paginas.find((p) => p.id === actual)?.nombre;
-    document.title = actual ? `${nombre} · Lucas Angelucci` : 'Lucas Angelucci · piano, composición y tango';
+    document.title = actual ? `${nombre} | Lucas Angelucci` : textos.tituloInicio;
     if (primeraCarga.current) {
       primeraCarga.current = false;
       return;
@@ -47,20 +50,21 @@ export default function App() {
     principal.current?.focus({ preventScroll: true });
   }, [actual]);
 
+  // Con rutas «#/», un enlace a «#contenido» cambiaría de página: el salto se hace a mano.
+  const saltar = (e) => {
+    e.preventDefault();
+    principal.current?.focus();
+  };
+
   return (
-    <DetallesContexto.Provider value={detalles}>
-      <a className="saltar" href="#contenido" onClick={(e) => { e.preventDefault(); principal.current?.focus(); }}>
-        Ir al contenido
-      </a>
-      <Cabecera actual={actual} />
-      <main id="contenido" ref={principal} tabIndex={-1} className={`pagina pagina-${actual || 'inicio'}`}>
-        {/* Contacto se vuelve a armar si cambia el motivo (?motivo=duo) para que el formulario lo tome. */}
-        <Vista key={actual === 'contacto' ? params.toString() : actual} params={params} />
+    <>
+      <Cabecera actual={actual} saltar={saltar} />
+      <main id="contenido" ref={principal} tabIndex={-1}>
+        {/* Contacto se vuelve a armar si cambia el motivo (?motivo=duo), para que el formulario lo tome. */}
+        <Vista key={actual === 'contacto' ? params.toString() : actual} params={params} quieto={quieto} />
       </main>
-      <Pie />
-      {MOSTRAR_BOTONERA && (
-        <Botonera detalles={detalles} elegir={elegir} reiniciar={reiniciar} probarTodo={probarTodo} pagina={actual} />
-      )}
-    </DetallesContexto.Provider>
+      <Cierre actual={actual} />
+      {MOSTRAR_BOTONERA && <Arreglos arreglos={arreglos} elegir={elegir} volverAlSorteo={volverAlSorteo} />}
+    </>
   );
 }

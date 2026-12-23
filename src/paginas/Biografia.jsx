@@ -1,73 +1,68 @@
-import Foto from '../componentes/Foto.jsx';
-import { Guarda, Remate, Titulo } from '../componentes/Filete.jsx';
-import { EncabezadoPagina } from '../componentes/Piezas.jsx';
-import { biografia } from '../datos/sitio.js';
+import { EncabezadoPagina, Foto } from '../componentes/Piezas.jsx';
 import { arreglos } from '../datos/proyectos.js';
+import { biografia } from '../datos/sitio.js';
+import { enlace } from '../ruta.js';
 
 export default function Biografia() {
   return (
     <>
-      <EncabezadoPagina rotulo="Pianista · Compositor · Docente" titulo="Biografía">
-        <p>{biografia.breve}</p>
-      </EncabezadoPagina>
+      <EncabezadoPagina
+        titulo="Biografía"
+        bajada={biografia.breve}
+        foto={{
+          archivo: 'retrato-puerta-ancho.webp',
+          alt: 'Lucas Angelucci de traje y corbata negros, delante de un portón de madera con tachas de bronce.',
+          proporcion: 'r-4-5',
+          posicion: '50% 30%',
+        }}
+      />
 
-      <section className="contenedor bio">
-        <div className="bio-texto texto">
-          {biografia.parrafos.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}
-          <Remate />
+      <section className="bloque" aria-labelledby="trayectoria-titulo">
+        <div className="wrap grilla">
+          <div className="c1-7">
+            <h2 id="trayectoria-titulo">Trayectoria</h2>
+            <div className="texto-largo">
+              {biografia.parrafos.map((p) => (
+                <p key={p.slice(0, 32)}>{p}</p>
+              ))}
+            </div>
+          </div>
+          <div className="c8-5 columna-lateral">
+            <Foto
+              archivo="retrato-piano.webp"
+              alt="Retrato en blanco y negro de Lucas junto a un piano, con sombras de hojas en la pared."
+              proporcion="r-1-1"
+            />
+            <div className="lateral-bloque">
+              <h3>Arreglos para otros</h3>
+              <ul className="lista-simple">
+                {arreglos.map((a) => (
+                  <li key={a}>{a}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
-        <aside className="bio-lateral">
-          <Foto archivo="retrato-piano.webp" alt="Retrato en blanco y negro de Lucas junto a un piano, con sombras de hojas en la pared." ancho={600} alto={600} />
-          <Foto
-            archivo="acuarela-piano.webp"
-            alt="Acuarela de Lucas tocando el piano, inclinado sobre el teclado, en azules y ocres."
-            ancho={900}
-            alto={900}
-            epigrafe="La acuarela de la tapa de «Un día en la vida»."
-          />
-        </aside>
       </section>
 
-      <Guarda className="contenedor" />
-
-      <section className="seccion contenedor dos-columnas" aria-label="Formación y arreglos">
-        <div>
-          <Titulo>Formación</Titulo>
-          <ul className="lista-datos">
+      <section className="bloque" aria-labelledby="formacion-titulo">
+        <div className="wrap">
+          <h2 id="formacion-titulo">Formación</h2>
+          <ul className="filas">
             {biografia.formacion.map((f) => (
               <li key={f.titulo}>
-                <strong>{f.titulo}</strong>
-                <span>{f.lugar}</span>
-                {f.estado && <em>{f.estado}</em>}
+                <span className="filas__a">{f.titulo}</span>
+                <span className="filas__b">{f.lugar}</span>
+                <span className="filas__c">{f.estado}</span>
               </li>
             ))}
           </ul>
+          <p className="bloque__pie">
+            <a className="enlace enlace-fila" href={enlace('composicion')}>
+              Ver su obra y sus arreglos
+            </a>
+          </p>
         </div>
-        <div>
-          <Titulo>Arreglos para otros</Titulo>
-          <ul className="lista-datos">
-            {arreglos.map((a) => {
-              const [genero, detalle] = a.split(': ');
-              return (
-                <li key={a}>
-                  <strong>{genero}</strong>
-                  <span>{detalle}</span>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      </section>
-
-      <section className="seccion contenedor" aria-label="Taller de Composición">
-        <Foto
-          archivo="taller-composicion.webp"
-          alt="Lucas con otros cuatro músicos, abrazados y sonrientes, delante de un telón azul."
-          className="foto-ancha"
-          ancho={1000}
-          alto={752}
-          epigrafe="Con colegas, 2026."
-        />
       </section>
     </>
   );

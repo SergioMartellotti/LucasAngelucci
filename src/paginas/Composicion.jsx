@@ -1,84 +1,107 @@
-import Foto from '../componentes/Foto.jsx';
-import { Guarda, Titulo } from '../componentes/Filete.jsx';
-import { EncabezadoPagina } from '../componentes/Piezas.jsx';
-import { Video } from '../componentes/Video.jsx';
+import { EncabezadoPagina, Externo, Foto } from '../componentes/Piezas.jsx';
+import Video from '../componentes/Video.jsx';
 import { arreglosPropios, obras, suite, taller } from '../datos/composicion.js';
-import { videoPorId } from '../datos/videos.js';
-import { useTexto } from '../detalles.js';
+import { textos } from '../datos/textos.js';
 import { enlace, img } from '../ruta.js';
 
-function Fila({ o }) {
+// Una fila de obra o arreglo: el título, qué es, y su video si hay.
+function Fila({ item }) {
   return (
-    <li className="fila-obra">
-      <div>
-        <h3>{o.titulo}</h3>
-        <p>{o.detalle}</p>
-      </div>
-      {o.video && (
-        <a className="enlace-chico" href={enlace('videos', { v: o.video })}>
-          Ver el video
-        </a>
-      )}
+    <li>
+      <span className="filas__a">{item.titulo}</span>
+      <span className="filas__b">{item.detalle}</span>
+      <span className="filas__c">
+        {item.video && (
+          <a className="enlace enlace-fila" href={enlace('videos', { v: item.video })}>
+            {textos.verVideo}
+          </a>
+        )}
+      </span>
     </li>
   );
 }
 
 export default function Composicion() {
-  const t = useTexto();
   return (
     <>
-      <EncabezadoPagina rotulo="Obra propia y arreglos" titulo="Composición">
-        <p>Compone para piano solo y para sus grupos, y arregla tango, folklore y canción para distintas formaciones.</p>
-      </EncabezadoPagina>
+      <EncabezadoPagina
+        titulo="Composición y arreglos"
+        bajada="Su primera obra para piano solo, las composiciones que firma con sus grupos y los arreglos que escribe para ellos."
+      />
 
-      <section className="contenedor suite suite-pagina" aria-labelledby="suite-titulo">
-        <img className="suite-tapa" src={img(suite.tapa)} alt="Tapa de «Un día en la vida»: acuarela de un pianista inclinado sobre el teclado." width="480" height="480" />
-        <div className="suite-texto">
-          <p className="rotulo">{suite.subtitulo} · {suite.anio}</p>
-          <Titulo id="suite-titulo">{suite.titulo}</Titulo>
-          <p>{suite.texto} {suite.estreno}</p>
-          <ol className="movimientos">
-            {suite.movimientos.map((m, i) => (
-              <li key={m.nombre}>
-                <span className="movimiento-numero">{['I', 'II', 'III'][i]}</span>
-                <span className="movimiento-nombre">{m.nombre}</span>
-                <span className="movimiento-duracion">{m.duracion}</span>
-              </li>
+      <section className="bloque" aria-labelledby="suite-titulo">
+        <div className="wrap grilla">
+          <div className="c1-4 suite__lista">
+            <div className="bloque__texto">
+              <h2 id="suite-titulo">«{suite.titulo}»</h2>
+              <p className="dato">
+                {suite.subtitulo}, {suite.anio}
+              </p>
+              <p>{suite.texto}</p>
+              <p>{suite.estreno}</p>
+            </div>
+            <ol className="movimientos" aria-label="Movimientos de la suite">
+              {suite.movimientos.map((m) => (
+                <li key={m.nombre}>
+                  <span>{m.nombre}</span>
+                  <span className="movimientos__dur">{m.duracion}</span>
+                </li>
+              ))}
+            </ol>
+            <div className="fila-botones">
+              <Externo className="btn btn--secondary" href={suite.spotify}>
+                {textos.escucharSpotify}
+              </Externo>
+            </div>
+          </div>
+          <div className="c5-8">
+            <Video
+              id={suite.video}
+              titulo="«Un día en la vida», suite para piano solo"
+              poster={img('acuarela-piano.webp')}
+              posicion="50% 42%"
+              rotulo={textos.verVideo}
+              perezoso={false}
+            />
+          </div>
+        </div>
+      </section>
+
+      <section className="bloque" aria-labelledby="obras-titulo">
+        <div className="wrap">
+          <h2 id="obras-titulo">Composiciones con sus grupos</h2>
+          <ul className="filas">
+            {obras.map((o) => (
+              <Fila key={o.titulo} item={o} />
             ))}
-          </ol>
-          <a className="boton" href={suite.spotify} target="_blank" rel="noreferrer">{t('escuchar')} en Spotify</a>
+          </ul>
         </div>
       </section>
 
-      <section className="seccion contenedor" aria-label="Video de la suite">
-        <div className="video-centrado">
-          <Video video={videoPorId(suite.video)} grande />
+      <section className="bloque" aria-labelledby="arreglos-propios-titulo">
+        <div className="wrap">
+          <h2 id="arreglos-propios-titulo">Arreglos</h2>
+          <ul className="filas">
+            {arreglosPropios.map((a) => (
+              <Fila key={a.titulo} item={a} />
+            ))}
+          </ul>
         </div>
       </section>
 
-      <Guarda className="contenedor" />
-
-      <section className="seccion contenedor dos-columnas" aria-label="Obras y arreglos">
-        <div>
-          <Titulo>Otras composiciones</Titulo>
-          <ul className="lista-obras">{obras.map((o) => <Fila key={o.titulo} o={o} />)}</ul>
-        </div>
-        <div>
-          <Titulo>Arreglos</Titulo>
-          <ul className="lista-obras">{arreglosPropios.map((o) => <Fila key={o.titulo} o={o} />)}</ul>
-        </div>
-      </section>
-
-      <section className="seccion contenedor taller" aria-labelledby="taller-titulo">
-        <Foto
-          archivo="acuarela-taller.webp"
-          alt="Acuarela en tonos pastel de un grupo de músicos tocando, dibujados con línea suelta."
-          ancho={800}
-          alto={1066}
-        />
-        <div>
-          <Titulo id="taller-titulo">Taller de Composición</Titulo>
-          <p>{taller}</p>
+      <section className="bloque" aria-labelledby="taller-titulo">
+        <div className="wrap grilla">
+          <div className="c1-6 bloque__texto">
+            <h2 id="taller-titulo">Taller de Composición</h2>
+            <p className="texto-largo">{taller}</p>
+          </div>
+          <div className="c8-5">
+            <Foto
+              archivo="acuarela-taller.webp"
+              alt="Acuarela con dibujo a tinta de un grupo de músicos tocando en un escenario, con un guitarrista adelante."
+              proporcion="r-3-4"
+            />
+          </div>
         </div>
       </section>
     </>

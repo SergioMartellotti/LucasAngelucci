@@ -1,76 +1,51 @@
-import Foto from '../componentes/Foto.jsx';
-import { Esquinas, Guarda, Titulo } from '../componentes/Filete.jsx';
-import { Tapa } from '../componentes/Piezas.jsx';
-import { Video } from '../componentes/Video.jsx';
-import { atipico } from '../datos/atipico.js';
+import { useMemo, useRef } from 'react';
+import Portada from '../componentes/Portada.jsx';
+import Video from '../componentes/Video.jsx';
+import { Externo, Foto, TarjetaDisco } from '../componentes/Piezas.jsx';
+import { clasesInicio, discosInicio, duo, enunciado, grupos, suiteInicio, teatroInicio } from '../datos/inicio.js';
 import { clases } from '../datos/clases.js';
 import { suite } from '../datos/composicion.js';
-import { discos } from '../datos/discos.js';
+import { discoPorId } from '../datos/discos.js';
 import { proyectos, teatro } from '../datos/proyectos.js';
-import { contacto, correo, oficios, presentacion } from '../datos/sitio.js';
-import { videoPorId } from '../datos/videos.js';
-import { useTexto } from '../detalles.js';
+import { textos } from '../datos/textos.js';
+import { useMomento } from '../momentos/useMomento.js';
 import { enlace, img } from '../ruta.js';
 
-// La portada sigue la idea de la tapa de una partitura de tango: retrato enmarcado,
-// el nombre en letra grande y una línea de oficios, sobre papel.
-function Portada() {
-  const t = useTexto();
-  return (
-    <section className="portada contenedor" aria-labelledby="portada-nombre">
-      <Foto
-        archivo="retrato-puerta.webp"
-        alt="Lucas Angelucci de traje negro, delante de un portón antiguo de madera con tachas de hierro."
-        portada
-        lazy={false}
-        ancho={900}
-        alto={1124}
-        className="portada-foto"
-      />
-      <div className="portada-texto">
-        <p className="rotulo portada-oficios">
-          <span>{oficios.join(' · ')}</span>
-        </p>
-        <div className="cartel">
-          <h1 id="portada-nombre" className="portada-nombre">
-            <span>Lucas</span> <span className="portada-apellido">Angelucci</span>
-          </h1>
-          <Esquinas />
-        </div>
-        <p className="portada-presentacion">{presentacion}</p>
-        <div className="botones">
-          <a className="boton" href={enlace('atipico-duo')}>{t('conocerDuo')}</a>
-          <a className="boton boton-borde" href={enlace('composicion')}>{t('escuchar')} «Un día en la vida»</a>
-        </div>
-      </div>
-    </section>
-  );
-}
+// El inicio va por pantallas: cada sección ocupa una en la compu (el teatro, dos).
+// Orden: portada, la obra propia, el dúo, los otros grupos, el teatro, los discos, las clases y el cierre.
 
-// El dúo y su último estreno van juntos en la banda oscura: un solo bloque después de la portada.
-function Duo() {
-  const t = useTexto();
-  const { estreno } = atipico;
+function Suite() {
   return (
-    <section className="banda banda-oscura" aria-labelledby="duo-titulo">
-      <div className="contenedor duo">
-        <figure className="duo-video">
-          <Video video={videoPorId(estreno.video)} grande />
-          <figcaption>
-            «{estreno.titulo}», estreno de {estreno.fecha}.
-          </figcaption>
-        </figure>
-        <div className="duo-texto">
-          <p className="rotulo">El dúo</p>
-          <Titulo id="duo-titulo">{atipico.nombre}</Titulo>
-          <p className="duo-lema">{atipico.lema}</p>
-          <p>{atipico.resumen}</p>
-          <p className="duo-estreno">
-            <strong>{t('tituloAhora')}: «{estreno.titulo}».</strong> {estreno.texto}
-          </p>
-          <div className="botones">
-            <a className="boton boton-claro" href={enlace('atipico-duo')}>{t('conocerDuo')}</a>
-            <a className="boton boton-borde-claro" href={enlace('contacto', { motivo: 'duo' })}>{t('contratar')}</a>
+    <section className="seccion" id="suite" aria-labelledby="suite-titulo">
+      <div className="wrap">
+        <div className="cabeza">
+          <h2 id="suite-titulo">{suiteInicio.titulo}</h2>
+          <p className="bajada">{suiteInicio.bajada}</p>
+        </div>
+        <div className="grilla">
+          <div className="c1-5 suite__lista">
+            <ol className="movimientos" aria-label="Movimientos de la suite">
+              {suite.movimientos.map((m) => (
+                <li key={m.nombre}>
+                  <span>{m.nombre}</span>
+                  <span className="movimientos__dur">{m.duracion}</span>
+                </li>
+              ))}
+            </ol>
+            <div className="fila-botones">
+              <Externo className="btn btn--secondary" href={suite.spotify}>
+                {textos.escucharSpotify}
+              </Externo>
+            </div>
+          </div>
+          <div className="c6-7">
+            <Video
+              id={suite.video}
+              titulo="«Un día en la vida», suite para piano solo"
+              poster={img(suiteInicio.poster)}
+              posicion="50% 42%"
+              rotulo={textos.verVideo}
+            />
           </div>
         </div>
       </div>
@@ -78,130 +53,200 @@ function Duo() {
   );
 }
 
-function Suite() {
-  const t = useTexto();
+function Duo() {
   return (
-    <section className="seccion contenedor suite" aria-labelledby="suite-titulo">
-      <img className="suite-tapa" src={img(suite.tapa)} alt="Tapa de «Un día en la vida»: acuarela de un pianista inclinado sobre el teclado." loading="lazy" width="480" height="480" />
-      <div className="suite-texto">
-        <p className="rotulo">Obra propia · {suite.anio}</p>
-        <Titulo id="suite-titulo">{suite.titulo}</Titulo>
-        <p className="suite-subtitulo">{suite.subtitulo}</p>
-        <p>{suite.texto}</p>
-        <ol className="movimientos">
-          {suite.movimientos.map((m, i) => (
-            <li key={m.nombre}>
-              <span className="movimiento-numero">{['I', 'II', 'III'][i]}</span>
-              <span className="movimiento-nombre">{m.nombre}</span>
-              <span className="movimiento-duracion">{m.duracion}</span>
+    <section className="seccion" id="duo" aria-labelledby="duo-titulo">
+      <div className="wrap">
+        <div className="grilla duo__arriba">
+          <div className="c1-5 duo__texto">
+            <div className="cabeza">
+              <h2 id="duo-titulo">{duo.titulo}</h2>
+              <p className="bajada">{duo.bajada}</p>
+            </div>
+            <p>
+              <a className="enlace enlace-fila" href={enlace('atipico-duo')}>
+                {textos.conocerDuo}
+              </a>
+            </p>
+          </div>
+          <ol className="c6-7 hitos" aria-label="El dúo, año por año">
+            {duo.hitos.map((h) => (
+              <li key={h.anio}>
+                <span className="hitos__anio">{h.anio}</span>
+                <span>{h.texto}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div className="par-fotos">
+          {duo.fotos.map((f) => (
+            <Foto key={f.archivo} archivo={f.archivo} alt={f.alt} proporcion="r-16-10" posicion="50% 40%" />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Grupos() {
+  return (
+    <section className="seccion" id="grupos" aria-labelledby="grupos-titulo">
+      <div className="wrap grilla">
+        <div className="c1-5 grupos__texto">
+          <div className="cabeza">
+            <h2 id="grupos-titulo">{grupos.titulo}</h2>
+            <p className="bajada">{grupos.bajada}</p>
+          </div>
+          <ul className="lista-grupos">
+            {proyectos.map((p) => (
+              <li key={p.id}>
+                <a href={enlace('proyectos', { p: p.id })}>
+                  <span className="lista-grupos__nombre">{p.nombre}</span>
+                  <span className="lista-grupos__puntos" aria-hidden="true" />
+                  <span className="lista-grupos__genero">{p.genero}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p>
+            <a className="enlace enlace-fila" href={enlace('proyectos')}>
+              {textos.verProyectos}
+            </a>
+          </p>
+        </div>
+        <div className="c6-7">
+          <Foto archivo={grupos.foto} alt={grupos.alt} proporcion="r-4-3" />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// Teatro: la sección se queda quieta mientras se baja y cada obra abre su texto y cambia la foto.
+function Teatro({ quieto }) {
+  const ref = useRef(null);
+  useMomento(ref, 'pinned-chapters', { quieto });
+
+  return (
+    <section
+      ref={ref}
+      className="seccion-momento banda fondo-inverso"
+      id="teatro"
+      style={{ '--h': 2 }}
+      data-moment="pinned-chapters"
+      aria-labelledby="teatro-titulo"
+    >
+      <div className="wrap mo-pc__grid">
+        <div className="mo-pc__text">
+          <h2 id="teatro-titulo">{teatroInicio.titulo}</h2>
+          <ol className="mo-pc__steps">
+            {teatro.map((t) => (
+              <li className="mo-pc__step" key={t.id}>
+                <h3>{t.titulo}</h3>
+                <p>{`${t.rol}, ${t.anio}. ${t.texto}`}</p>
+                <figure className="mo-pc__visual">
+                  <img src={img(t.imagen)} alt={t.alt} loading="lazy" decoding="async" />
+                </figure>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div className="mo-pc__visuals frame" />
+      </div>
+    </section>
+  );
+}
+
+function Discos() {
+  const lista = discosInicio.ids.map(discoPorId).filter(Boolean);
+  return (
+    <section className="seccion" id="discos" aria-labelledby="discos-titulo">
+      <div className="wrap">
+        <div className="cabeza cabeza--fila">
+          <div>
+            <h2 id="discos-titulo">{discosInicio.titulo}</h2>
+            <p className="bajada">{discosInicio.bajada}</p>
+          </div>
+          <a className="enlace enlace-fila" href={enlace('discos')}>
+            {textos.verDiscos}
+          </a>
+        </div>
+        <ul className="fila-discos">
+          {lista.map((d) => (
+            <li key={d.id}>
+              <TarjetaDisco disco={d} />
             </li>
           ))}
-        </ol>
-        <div className="botones">
-          <a className="boton" href={suite.spotify} target="_blank" rel="noreferrer">{t('escuchar')} en Spotify</a>
-          <a className="boton boton-borde" href={enlace('composicion')}>Composición y arreglos</a>
-        </div>
+        </ul>
       </div>
     </section>
   );
 }
 
-// Tres grupos y una tarjeta de teatro. En el celular la de teatro no se muestra, para acortar.
-function Proyectos() {
-  const t = useTexto();
-  const elegidos = proyectos.slice(0, 3);
+// El texto viene de los datos; lo que va entre ** queda en <strong> y el momento lo enciende en fucsia.
+const aHtml = (texto) =>
+  texto.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+
+// Cómo son las clases, en una frase grande que se enciende palabra por palabra al bajar.
+function Enunciado({ quieto }) {
+  const ref = useRef(null);
+  const html = useMemo(() => aHtml(enunciado.texto), []);
+  // El momento parte la frase en palabras: React no la maneja (va como HTML) y al desmontar se vuelve a poner entera.
+  useMomento(ref, 'word-highlight', { quieto, restaurar: '.mo-wh__text' });
+
   return (
-    <section className="seccion contenedor" aria-labelledby="proyectos-titulo">
-      <Titulo id="proyectos-titulo">{t('tituloProyectos')}</Titulo>
-      <div className="grilla-proyectos">
-        {elegidos.map((p) => (
-          <a key={p.id} className="tarjeta-proyecto" href={`${enlace('proyectos')}`}>
-            <p className="rotulo">{p.genero}</p>
-            <h3>{p.nombre}</h3>
-            <p>{p.texto.split('. ')[0]}.</p>
-          </a>
-        ))}
-        <a className="tarjeta-proyecto tarjeta-teatro" href={enlace('proyectos')}>
-          <p className="rotulo">Teatro</p>
-          <h3>Música en escena</h3>
-          <p>{teatro.map((o) => `«${o.titulo}»`).join(', ')}.</p>
-        </a>
+    <section ref={ref} className="seccion enunciado" id="como-son-las-clases" data-moment="word-highlight" aria-label={enunciado.rotulo}>
+      <div className="wrap">
+        <p className="rotulo">{enunciado.rotulo}</p>
+        <p className="mo-wh__text" dangerouslySetInnerHTML={{ __html: html }} />
       </div>
-      <a className="enlace-flecha" href={enlace('proyectos')}>{t('verProyectos')}</a>
     </section>
   );
 }
 
-// Seis tapas; en el celular, cuatro en dos filas.
-function Discos() {
-  const t = useTexto();
-  const conTapa = discos.filter((d) => d.tapa).slice(0, 6);
-  return (
-    <section className="seccion contenedor" aria-labelledby="discos-titulo">
-      <Titulo id="discos-titulo">{t('tituloDiscos')}</Titulo>
-      <ul className="tira-tapas">
-        {conTapa.map((d) => (
-          <li key={d.id}>
-            <a href={enlace('discos')}>
-              <Tapa disco={d} />
-              <span className="tira-titulo">{d.titulo}</span>
-              <span className="tira-datos">{d.artista} · {d.anio}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-      <a className="enlace-flecha" href={enlace('discos')}>{t('verDiscos')}</a>
-    </section>
-  );
-}
-
-// Las clases llevan a su página; el único llamado a escribir es el contacto que sigue.
 function Clases() {
-  const t = useTexto();
+  const [resena] = clases.resenas;
   return (
-    <section className="seccion contenedor clases-inicio" aria-labelledby="clases-titulo">
-      <Foto archivo="retrato-piano.webp" alt="Retrato en blanco y negro de Lucas junto a un piano, con sombras de hojas en la pared." className="clases-foto" ancho={600} alto={600} />
-      <div>
-        <p className="rotulo">{clases.experiencia}</p>
-        <Titulo id="clases-titulo">{t('tituloClases')}</Titulo>
-        <p>{clases.resumen}</p>
-        <a className="enlace-flecha" href={enlace('clases')}>{t('verClases')}</a>
-      </div>
-    </section>
-  );
-}
-
-function Contacto() {
-  const t = useTexto();
-  return (
-    <section className="seccion contenedor contacto-inicio" aria-labelledby="contacto-titulo">
-      <div className="contacto-cartel">
-        <p className="rotulo">{contacto.rotulo}</p>
-        <Titulo id="contacto-titulo">{t('tituloContacto')}</Titulo>
-        <p>{contacto.texto}</p>
-        <a className="contacto-correo" href={`mailto:${correo}`}>{correo}</a>
-        <div className="botones">
-          <a className="boton" href={enlace('contacto')}>{t('escribir')}</a>
+    <section className="seccion" id="clases" aria-labelledby="clases-titulo">
+      <div className="wrap grilla">
+        <div className="c1-5 clases__texto">
+          <div className="cabeza">
+            <h2 id="clases-titulo">{clasesInicio.titulo}</h2>
+            <p className="bajada">{clasesInicio.bajada}</p>
+          </div>
+          <div className="cita">
+            <blockquote>
+              <p>{resena.texto}</p>
+            </blockquote>
+            <p className="cita__autor">{resena.autor}, en Tusclases</p>
+          </div>
+          <p>
+            <a className="enlace enlace-fila" href={enlace('clases')}>
+              {textos.verClases}
+            </a>
+          </p>
         </div>
-        <Esquinas />
+        <div className="c6-7">
+          <Foto archivo={clasesInicio.foto} alt={clasesInicio.alt} proporcion="r-4-3" posicion="50% 32%" />
+        </div>
       </div>
     </section>
   );
 }
 
-export default function Inicio() {
+export default function Inicio({ quieto }) {
+  // Los dos momentos se arman de nuevo si se cambia «Movimiento» en la botonera.
+  const vez = quieto ? 'quieto' : 'con';
   return (
     <>
-      <Portada />
-      <Guarda className="contenedor" />
-      <Duo />
+      <Portada quieto={quieto} />
       <Suite />
-      <Guarda className="contenedor" />
-      <Proyectos />
+      <Duo />
+      <Grupos />
+      <Teatro key={`teatro-${vez}`} quieto={quieto} />
       <Discos />
-      <Guarda className="contenedor" />
+      <Enunciado key={`enunciado-${vez}`} quieto={quieto} />
       <Clases />
-      <Contacto />
     </>
   );
 }

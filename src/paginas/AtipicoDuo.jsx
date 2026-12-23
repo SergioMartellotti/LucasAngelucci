@@ -1,94 +1,124 @@
-import Foto from '../componentes/Foto.jsx';
-import { Guarda, Remate, Titulo } from '../componentes/Filete.jsx';
-import { Disco, EncabezadoPagina } from '../componentes/Piezas.jsx';
-import { TarjetaVideo, Video } from '../componentes/Video.jsx';
+import { EncabezadoPagina, Externo, Foto } from '../componentes/Piezas.jsx';
+import Video from '../componentes/Video.jsx';
 import { atipico, proximas, recorrido } from '../datos/atipico.js';
-import { discoPorId } from '../datos/discos.js';
-import { videoPorId, videos } from '../datos/videos.js';
-import { useTexto } from '../detalles.js';
+import { textos } from '../datos/textos.js';
 import { enlace } from '../ruta.js';
 
 export default function AtipicoDuo() {
-  const t = useTexto();
-  const delDuo = videos.filter((v) => v.categoria === 'atipico' && v.id !== 'RYgQ4o_DQvo').slice(0, 6);
+  const { estreno } = atipico;
   return (
     <>
-      <EncabezadoPagina rotulo="Tango · flauta, voz y piano" titulo="Atípico Dúo">
-        <p>{atipico.lema}</p>
+      <EncabezadoPagina
+        titulo="Atípico Dúo"
+        bajada={atipico.lema}
+        foto={{
+          archivo: 'atipico-duo.webp',
+          alt: 'Lucas Angelucci y Paula Di Pardo en un escenario; ella habla con un micrófono en la mano.',
+          proporcion: 'r-4-3',
+        }}
+      >
+        <div className="fila-botones">
+          <a className="btn btn--primary" href={enlace('contacto', { motivo: 'duo' })}>
+            {textos.contratarDuo}
+          </a>
+          <Externo className="btn btn--secondary" href={atipico.spotify}>
+            {textos.escucharSpotify}
+          </Externo>
+        </div>
       </EncabezadoPagina>
 
-      <section className="contenedor duo-pagina">
-        <div className="texto">
-          {atipico.parrafos.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}
-          <Remate />
-          <ul className="integrantes">
-            {atipico.integrantes.map((i) => (
-              <li key={i.nombre}>
-                <strong>{i.nombre}</strong> <span>{i.rol}</span>
+      <section className="bloque" aria-labelledby="estreno-titulo">
+        <div className="wrap grilla">
+          <div className="c1-4 bloque__texto">
+            <h2 id="estreno-titulo">«{estreno.titulo}», en video</h2>
+            <p>{estreno.texto}</p>
+            <p className="dato">Se estrenó en {estreno.fecha}.</p>
+          </div>
+          <div className="c5-8">
+            <Video id={estreno.video} titulo={`«${estreno.titulo}», Atípico Dúo`} grande rotulo={textos.verVideo} />
+          </div>
+        </div>
+      </section>
+
+      <section className="bloque" aria-labelledby="historia-titulo">
+        <div className="wrap grilla">
+          <div className="c1-7">
+            <h2 id="historia-titulo">Tango con flauta y piano</h2>
+            <div className="texto-largo">
+              {atipico.parrafos.map((p) => (
+                <p key={p.slice(0, 32)}>{p}</p>
+              ))}
+            </div>
+          </div>
+          <div className="c8-5 columna-lateral">
+            <Foto
+              archivo="atipico-bariloche.webp"
+              alt="Paula y Lucas sonrientes frente a un ventanal, con el lago Nahuel Huapi de fondo."
+              proporcion="r-4-5"
+            />
+            <div className="lateral-bloque">
+              <h3>Integrantes</h3>
+              <ul className="lista-redes">
+                {atipico.integrantes.map((i) => (
+                  <li key={i.nombre}>
+                    {i.instagram ? (
+                      <Externo href={i.instagram}>{i.nombre}</Externo>
+                    ) : (
+                      <span>{i.nombre}</span>
+                    )}
+                    <span className="dato">{i.rol}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bloque" aria-labelledby="espectaculos-titulo">
+        <div className="wrap">
+          <h2 id="espectaculos-titulo">Espectáculos y talleres</h2>
+          <ul className="grilla-tarjetas">
+            {atipico.espectaculos.map((e) => (
+              <li className="tarjeta-texto" key={e.nombre}>
+                <h3>{e.nombre}</h3>
+                <p>{e.texto}</p>
               </li>
             ))}
           </ul>
-          <div className="botones">
-            <a className="boton" href={enlace('contacto', { motivo: 'duo' })}>{t('contratar')}</a>
-            <a className="boton boton-borde" href={atipico.instagram} target="_blank" rel="noreferrer">Instagram del dúo</a>
-            <a className="boton boton-borde" href={atipico.spotify} target="_blank" rel="noreferrer">Spotify</a>
-          </div>
-        </div>
-        <div className="duo-fotos">
-          <Foto archivo="atipico-duo.webp" alt="Lucas Angelucci y Paula Di Pardo, ella con un micrófono, sobre un escenario con luz violeta." ancho={900} alto={680} lazy={false} />
-          <Foto archivo="atipico-bariloche.webp" alt="Selfie de Paula y Lucas frente a un ventanal, con el lago Nahuel Huapi de fondo." ancho={800} alto={874} epigrafe="En Bariloche, 2026." />
         </div>
       </section>
 
-      <section className="seccion contenedor ahora" aria-labelledby="fernet-titulo">
-        <div className="ahora-texto">
-          <p className="rotulo">Estreno · diciembre de 2026</p>
-          <Titulo id="fernet-titulo">Flor de Fernet</Titulo>
-          <p>Música de Virgilio Expósito y letra de Pauli Di Pardo. Grabado en Giuffra, San Telmo.</p>
-        </div>
-        <Video video={videoPorId('RYgQ4o_DQvo')} grande />
-      </section>
-
-      <Guarda className="contenedor" />
-
-      <section className="seccion contenedor" aria-labelledby="espectaculos-titulo">
-        <Titulo id="espectaculos-titulo">Espectáculos</Titulo>
-        <div className="grilla-proyectos">
-          {atipico.espectaculos.map((e) => (
-            <article key={e.nombre} className="tarjeta-proyecto sin-rotulo">
-              <h3>{e.nombre}</h3>
-              <p>{e.texto}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="seccion contenedor dos-columnas" aria-label="Fechas y disco">
-        <div>
-          <Titulo>{t('tituloRecorrido')}</Titulo>
-          {proximas.length === 0 && <p className="aviso">{t('sinFechas')}</p>}
-          <ol className="recorrido">
-            {recorrido.map((r) => (
-              <li key={r.fecha + r.titulo}>
-                <span className="recorrido-fecha">{r.fecha}</span>
-                <strong>{r.titulo}</strong>
-                <span>{r.lugar}</span>
+      <section className="bloque" aria-labelledby="fechas-titulo">
+        <div className="wrap">
+          <h2 id="fechas-titulo">Fechas</h2>
+          {proximas.length > 0 ? (
+            <ul className="filas filas--proximas">
+              {proximas.map((f) => (
+                <li key={`${f.fecha}-${f.titulo}`}>
+                  <span className="filas__a">{f.fecha}</span>
+                  <span className="filas__b">{f.titulo}</span>
+                  <span className="filas__c">{f.lugar}</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="aviso-fechas">
+              {textos.sinFechas}{' '}
+              <Externo href={atipico.instagram}>Ver el Instagram del dúo</Externo>
+            </p>
+          )}
+          <h3 className="subtitulo">Funciones hechas</h3>
+          <ul className="filas">
+            {recorrido.map((f) => (
+              <li key={`${f.fecha}-${f.titulo}`}>
+                <span className="filas__a">{f.fecha}</span>
+                <span className="filas__b">{f.titulo}</span>
+                <span className="filas__c">{f.lugar}</span>
               </li>
             ))}
-          </ol>
+          </ul>
         </div>
-        <div>
-          <Titulo>Disco</Titulo>
-          <Disco disco={discoPorId('atipico-duo')} />
-        </div>
-      </section>
-
-      <section className="seccion contenedor" aria-labelledby="videos-duo-titulo">
-        <Titulo id="videos-duo-titulo">{t('tituloVideos')}</Titulo>
-        <div className="grilla-videos">
-          {delDuo.map((v) => <TarjetaVideo key={v.id} video={v} />)}
-        </div>
-        <a className="enlace-flecha" href={enlace('videos', { c: 'atipico' })}>{t('verTodosVideos')}</a>
       </section>
     </>
   );

@@ -19,15 +19,19 @@ export function useRuta() {
   return ruta;
 }
 
-export const enlace = (pagina = '', params) => {
+const hashDe = (pagina = '', params) => {
   const q = params ? `?${new URLSearchParams(params)}` : '';
   return `#/${pagina}${q}`;
 };
 
+// El enlace lleva la dirección del sitio delante del «#»: es la misma página, así que el navegador
+// solo cambia el hash, y el enlace funciona igual copiado o abierto en otra pestaña.
+export const enlace = (pagina = '', params) => `${import.meta.env.BASE_URL}${hashDe(pagina, params)}`;
+
 // Cambia los parámetros sin sumar una entrada al historial ni mover el scroll.
 export const reemplazarParams = (pagina, params) => {
   const limpio = Object.fromEntries(Object.entries(params).filter(([, v]) => v));
-  const nuevo = enlace(pagina, Object.keys(limpio).length ? limpio : undefined);
+  const nuevo = hashDe(pagina, Object.keys(limpio).length ? limpio : undefined);
   if (window.location.hash !== nuevo) {
     window.history.replaceState(null, '', nuevo);
     window.dispatchEvent(new HashChangeEvent('hashchange'));
