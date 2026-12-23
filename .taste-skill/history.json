@@ -1,0 +1,25 @@
+{
+  "palettes": [
+    "card-pastels"
+  ],
+  "types": [
+    "work-sans"
+  ],
+  "dealt": [
+    "work-sans",
+    "source-serif",
+    "hanken"
+  ],
+  "moments": [
+    {
+      "id": "pinned-chapters",
+      "at": "2026-12-23T02:06:05.346Z",
+      "seed": "22a14e88"
+    },
+    {
+      "id": "word-highlight",
+      "at": "2026-12-23T02:06:05.346Z",
+      "seed": "22a14e88"
+    }
+  ]
+}

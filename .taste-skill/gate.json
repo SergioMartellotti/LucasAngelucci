@@ -1,0 +1,297 @@
+{
+ "start": "2026-12-23T02:04:37.225Z",
+ "round": 2,
+ "idle": 0,
+ "errors": 0,
+ "status": "pass",
+ "history": [
+  {
+   "at": "2026-12-23T09:19:38.725Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 60,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-23T09:31:13.995Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 5,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-23T09:36:02.396Z",
+   "mode": "manual",
+   "status": "pass",
+   "fails": 0,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": null,
+  "dir": "C:\\Users\\Sergio\\Desktop\\webs\\LucasAngelucci",
+  "kind": "service",
+  "start": "2026-12-23T02:04:37.225Z",
+  "by": "start.mjs",
+  "url": "http://localhost:5410/",
+  "category": "pianista y compositor de tango",
+  "primary": "Escribile a Lucas"
+ },
+ "manual": true,
+ "roundKey": "86d9e6b0adede4b7:86bbddcd",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "84037b5a801b63ab",
+ "page": "http://localhost:5410/",
+ "found": {
+  "fails": [
+   {
+    "check": "copy-headings",
+    "where": "h2#suite-titulo \"«Un día en la vida», suite para piano so\"",
+    "msg": "\"«Un día en la vida», suite para piano solo\" names no product, part, place or section (7 headings like it; at most one brand line per page) (and 6 more like it: \"Grupos y proyectos\", \"Música para teatro\", \"Oliva Olivo, adicta a lo\", \"Luz de mí\", ...)",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-headings"
+    ],
+    "wheres": [
+     "h2#suite-titulo \"«Un día en la vida», suite para piano so\""
+    ]
+   },
+   {
+    "check": "nav-covers",
+    "where": "div#root > button.arreglos-boton \"Arreglos\"",
+    "msg": "sits on top of the text \"Más de veinte funciones entre Buenos Air\" while the page scrolls: part of the line shows beside it",
+    "fix": "make the fixed nav one opaque band across the whole screen, or let it scroll away with the page",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "nav-covers"
+    ],
+    "wheres": [
+     "div#root > button.arreglos-boton \"Arreglos\""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "scroll-reveal",
+    "where": "section#como-son-las-clases > div.wrap > p.mo-wh__text \"Desde la primera clase se tocan obras co\"",
+    "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-w:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "section#teatro \"Música para teatro Oliva Olivo, adicta a\"",
+    "msg": "starts \"border-left-color\" (0.3 s) the moment it is scrolled into view (an IntersectionObserver) on li.mo-pc__step:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "pinned",
+    "where": "section#teatro > div.wrap.mo-pc__grid \"Música para teatro Oliva Olivo, adicta a\"",
+    "msg": "held on screen for 1 screen of scroll (position: sticky) while the page moves on (inside a dealt moment's section, [data-moment]: expected on every kind, two moments at most, house rule; its still is judged under reduced motion)",
+    "fix": "let the section scroll with the page",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#teatro \"Música para teatro\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-buttons",
+    "where": "header.nav > div.wrap > div.nav__accion > a.btn.btn--primary \"Escribile a Lucas\"",
+    "msg": "\"Escribile a Lucas\" does not start with a verb (book, buy, try, start, get, see...) (and 1 more like it: \"Arreglos\")",
+    "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#suite / section#duo",
+    "msg": "255px between these sections, +26% against the median 203px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#grupos / section#teatro",
+    "msg": "401px between these sections, +57% against the median 255px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-set",
+    "where": "div.wrap.mo-pc__grid > div.mo-pc__visuals.frame > figure.mo-pc__visual:nth-of-type(3) > img \"crimen.webp\"",
+    "msg": "9 photographs in more than one look: lightness from 0.15 to 0.64; saturation from 0.19 to 0.82; the odd one out is crimen.webp",
+    "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-family",
+    "where": "div#root > header.nav",
+    "msg": "the nav's links come in 2 sizes (20, 15px)",
+    "fix": "keep one nav on every screen: the same bar, fill, links and type",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div#root > header.nav > div.wrap > a.skip-link \"Ir al contenido\"",
+    "msg": "\"Ir al contenido\" opens a section headed \"Pianista y compositor de tango\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-repeat",
+    "where": "header.nav > div.wrap > div.nav__accion > a.btn.btn--primary \"escribile a lucas\"",
+    "msg": "\"escribile a lucas\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "container-edges",
+    "where": "div.wrap.mo-pc__grid > div.mo-pc__text > ol.mo-pc__steps > li.mo-pc__step:nth-of-type(1) \"Oliva Olivo, adicta a los patanesEn esce\"",
+    "msg": "3 text blocks start on a left line at x 106, 26px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"Luz de míPiano en escena, 2025. \", \"El crimenMúsica en vivo, 2024. C\") (it is in a scroll scene: told as a WARN) (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "split-pair",
+    "where": "section#teatro > div.wrap.mo-pc__grid \"Música para teatroOliva Olivo, adicta a \"",
+    "msg": "the split's columns are off the page's one pair of lines: its right column starts at x 732, the first split's at 623 (it is in a scroll scene: told as a WARN) (SR-8)",
+    "fix": "start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#teatro / section#discos",
+    "msg": "uneven space at the edge of a band: 94px outside its edge, 48px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-set",
+    "where": "ol.mo-pc__steps > li.mo-pc__step:nth-of-type(3) > figure.mo-pc__visual > img \"crimen.webp\"",
+    "msg": "11 photographs in more than one look: lightness from 0.16 to 0.67; saturation from 0.21 to 0.82; the odd one out is crimen.webp",
+    "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-stat-strip",
+    "msg": "stat strip x1",
+    "fix": "a strip only of figures the brief gives (a price, hours, a count); otherwise put each number in the sentence it proves, or leave it out (references/copy-tells.md)",
+    "widths": [],
+    "from": "copy",
+    "where": "copy x1: \"2022 / 2025 / 2026\"",
+    "exact": false
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 171,
+   "layout": 15
+  }
+ },
+ "open": [],
+ "waived": [
+  {
+   "check": "copy-headings",
+   "where": "h2#suite-titulo \"«Un día en la vida», suite para piano so\"",
+   "msg": "\"«Un día en la vida», suite para piano solo\" names no product, part, place or section (7 headings like it; at most one brand line per page) (and 6 more like it: \"Grupos y proyectos\", \"Música para teatro\", \"Oliva Olivo, adicta a lo\", \"Luz de mí\", ...)",
+   "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-headings"
+   ],
+   "wheres": [
+    "h2#suite-titulo \"«Un día en la vida», suite para piano so\""
+   ],
+   "reason": "the headings are in Spanish and each names its section (the suite, the groups, the theatre music, the records); the check looks for English nouns"
+  },
+  {
+   "check": "nav-covers",
+   "where": "div#root > button.arreglos-boton \"Arreglos\"",
+   "msg": "sits on top of the text \"Más de veinte funciones entre Buenos Air\" while the page scrolls: part of the line shows beside it",
+   "fix": "make the fixed nav one opaque band across the whole screen, or let it scroll away with the page",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "nav-covers"
+   ],
+   "wheres": [
+    "div#root > button.arreglos-boton \"Arreglos\""
+   ],
+   "reason": "the Arreglos toggle is the botonera, a review tool for Sergio and the client; it is switched off (MOSTRAR_BOTONERA) before the site is published"
+  }
+ ],
+ "warnCount": 16,
+ "at": "2026-12-23T09:36:02.398Z"
+}

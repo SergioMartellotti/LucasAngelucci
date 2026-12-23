@@ -1,0 +1,12 @@
+[
+  {
+    "check": "copy-headings",
+    "target": "h2#suite-titulo",
+    "reason": "the headings are in Spanish and each names its section (the suite, the groups, the theatre music, the records); the check looks for English nouns"
+  },
+  {
+    "check": "nav-covers",
+    "target": "button.arreglos-boton",
+    "reason": "the Arreglos toggle is the botonera, a review tool for Sergio and the client; it is switched off (MOSTRAR_BOTONERA) before the site is published"
+  }
+]
