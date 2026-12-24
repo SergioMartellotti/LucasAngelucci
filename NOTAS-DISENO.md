@@ -38,7 +38,7 @@ Rutas con `#/` (`src/ruta.js`).
 | Página | Qué tiene |
 | --- | --- |
 | Inicio | Portada; la suite «Un día en la vida» (movimientos y video con la acuarela); banda oscura de Atípico Dúo con «Flor de Fernet»; grupos; cuatro discos en tarjetas; clases (la frase de cómo son, la foto y una reseña). Sin contacto al final: está el botón de la cabecera |
-| Biografía | Texto largo, retrato en blanco y negro, acuarela, formación y arreglos para otros |
+| Biografía | Texto largo, retrato en blanco y negro, acuarela, formación y arreglos para otros. La foto «Con colegas» se sacó (24/12/2026); `taller-composicion.webp` sigue en `public/img/` pero ya no se usa |
 | Atípico Dúo | Página propia, porque el dúo es lo más importante para él: texto, integrantes, una foto, Flor de Fernet, espectáculos, fechas en filas (fecha, qué, dónde), el EP y seis videos (tres en el celular) |
 | Proyectos | Umbrales Quinteto, Línea H, Yaguii & Luquii, Alexandra Vega, música de cámara, Panambí, Gramonautas (video, foto o tapa a media página), música para teatro en banda gris oscura y acompañamiento |
 | Composición | La suite con sus tres movimientos al lado de su video (ya no la tapa sola), otras composiciones, arreglos y el Taller de Composición |

@@ -58,17 +58,6 @@ export default function Biografia() {
           </ul>
         </div>
       </section>
-
-      <section className="seccion contenedor" aria-label="Taller de Composición">
-        <Foto
-          archivo="taller-composicion.webp"
-          alt="Lucas con otros cuatro músicos, abrazados y sonrientes, delante de un telón azul."
-          className="foto-ancha"
-          ancho={1000}
-          alto={752}
-          epigrafe="Con colegas, 2026."
-        />
-      </section>
     </>
   );
 }

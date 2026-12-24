@@ -1086,11 +1086,6 @@ a.tarjeta-proyecto:hover {
   color: var(--acento);
 }
 
-.foto-ancha {
-  max-width: 900px;
-  margin-inline: auto;
-}
-
 /* Atípico Dúo -------------------------------------------------------------- */
 
 .duo-pagina {
