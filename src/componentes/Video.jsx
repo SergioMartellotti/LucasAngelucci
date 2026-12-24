@@ -6,7 +6,8 @@ const urlIframe = (id) => `https://www.youtube-nocookie.com/embed/${id}?autoplay
 export const tituloVideo = (v) => [v.titulo, v.autor && `(${v.autor})`].filter(Boolean).join(' ');
 
 // Video que se carga recién al tocarlo: hasta entonces es una miniatura con un botón.
-export function Video({ video, grande = false }) {
+// `poster` cambia la miniatura de YouTube por una imagen propia (la acuarela de la suite).
+export function Video({ video, grande = false, poster, posicion }) {
   const [activo, setActivo] = useState(false);
   const titulo = tituloVideo(video);
   return (
@@ -20,15 +21,19 @@ export function Video({ video, grande = false }) {
         />
       ) : (
         <button type="button" className="video-portada" onClick={() => setActivo(true)} aria-label={`Reproducir ${titulo}`}>
-          <img
-            src={miniatura(video.id, grande ? 'maxresdefault' : 'hqdefault')}
-            alt=""
-            loading="lazy"
-            onLoad={(e) => {
-              // Si no existe la versión en alta, YouTube devuelve un cuadrito gris de 120 px.
-              if (e.currentTarget.naturalWidth <= 120) e.currentTarget.src = miniatura(video.id);
-            }}
-          />
+          {poster ? (
+            <img src={poster} alt="" loading="lazy" style={posicion ? { objectPosition: posicion } : undefined} />
+          ) : (
+            <img
+              src={miniatura(video.id, grande ? 'maxresdefault' : 'hqdefault')}
+              alt=""
+              loading="lazy"
+              onLoad={(e) => {
+                // Si no existe la versión en alta, YouTube devuelve un cuadrito gris de 120 px.
+                if (e.currentTarget.naturalWidth <= 120) e.currentTarget.src = miniatura(video.id);
+              }}
+            />
+          )}
           <span className="video-play" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg>
           </span>

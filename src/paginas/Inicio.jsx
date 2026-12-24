@@ -5,9 +5,10 @@ import { Video } from '../componentes/Video.jsx';
 import { atipico } from '../datos/atipico.js';
 import { clases } from '../datos/clases.js';
 import { suite } from '../datos/composicion.js';
-import { discos } from '../datos/discos.js';
+import { discoPorId } from '../datos/discos.js';
+import { clasesInicio, discosInicio, enunciado, suiteInicio } from '../datos/inicio.js';
 import { proyectos, teatro } from '../datos/proyectos.js';
-import { contacto, correo, oficios, presentacion } from '../datos/sitio.js';
+import { oficios, presentacion } from '../datos/sitio.js';
 import { videoPorId } from '../datos/videos.js';
 import { useTexto } from '../detalles.js';
 import { enlace, img } from '../ruta.js';
@@ -64,7 +65,10 @@ function Duo() {
           <p className="rotulo">El dúo</p>
           <Titulo id="duo-titulo">{atipico.nombre}</Titulo>
           <p className="duo-lema">{atipico.lema}</p>
-          <p>{atipico.resumen}</p>
+          <p className="duo-con">{atipico.conQuien}</p>
+          <ul className="duo-logros">
+            {atipico.logros.map((l) => <li key={l}>{l}</li>)}
+          </ul>
           <p className="duo-estreno">
             <strong>{t('tituloAhora')}: «{estreno.titulo}».</strong> {estreno.texto}
           </p>
@@ -78,29 +82,33 @@ function Duo() {
   );
 }
 
+// Como en el rediseño: los movimientos y Spotify a la izquierda, el video con la acuarela de tapa a la derecha.
 function Suite() {
   const t = useTexto();
   return (
-    <section className="seccion contenedor suite" aria-labelledby="suite-titulo">
-      <img className="suite-tapa" src={img(suite.tapa)} alt="Tapa de «Un día en la vida»: acuarela de un pianista inclinado sobre el teclado." loading="lazy" width="480" height="480" />
-      <div className="suite-texto">
+    <section className="seccion contenedor suite-inicio" aria-labelledby="suite-titulo">
+      <div className="suite-inicio-cabeza">
         <p className="rotulo">Obra propia · {suite.anio}</p>
-        <Titulo id="suite-titulo">{suite.titulo}</Titulo>
-        <p className="suite-subtitulo">{suite.subtitulo}</p>
-        <p>{suite.texto}</p>
-        <ol className="movimientos">
-          {suite.movimientos.map((m, i) => (
-            <li key={m.nombre}>
-              <span className="movimiento-numero">{['I', 'II', 'III'][i]}</span>
-              <span className="movimiento-nombre">{m.nombre}</span>
-              <span className="movimiento-duracion">{m.duracion}</span>
-            </li>
-          ))}
-        </ol>
-        <div className="botones">
-          <a className="boton" href={suite.spotify} target="_blank" rel="noreferrer">{t('escuchar')} en Spotify</a>
-          <a className="boton boton-borde" href={enlace('composicion')}>Composición y arreglos</a>
+        <Titulo id="suite-titulo">{suiteInicio.titulo}</Titulo>
+        <p className="bajada">{suiteInicio.bajada}</p>
+      </div>
+      <div className="suite-inicio-cuerpo">
+        <div className="suite-inicio-lista">
+          <ol className="movimientos">
+            {suite.movimientos.map((m, i) => (
+              <li key={m.nombre}>
+                <span className="movimiento-numero">{['I', 'II', 'III'][i]}</span>
+                <span className="movimiento-nombre">{m.nombre}</span>
+                <span className="movimiento-duracion">{m.duracion}</span>
+              </li>
+            ))}
+          </ol>
+          <div className="botones">
+            <a className="boton" href={suite.spotify} target="_blank" rel="noreferrer">{t('escuchar')} en Spotify</a>
+            <a className="boton boton-borde" href={enlace('composicion')}>Composición y arreglos</a>
+          </div>
         </div>
+        <Video video={videoPorId(suite.video)} poster={img(suiteInicio.poster)} posicion="50% 42%" />
       </div>
     </section>
   );
@@ -132,58 +140,58 @@ function Proyectos() {
   );
 }
 
-// Seis tapas; en el celular, cuatro en dos filas.
+// Como en el rediseño: el título con el enlace a la derecha y cuatro tarjetas (dos por fila en el celular).
 function Discos() {
   const t = useTexto();
-  const conTapa = discos.filter((d) => d.tapa).slice(0, 6);
+  const lista = discosInicio.ids.map(discoPorId).filter(Boolean);
   return (
     <section className="seccion contenedor" aria-labelledby="discos-titulo">
-      <Titulo id="discos-titulo">{t('tituloDiscos')}</Titulo>
-      <ul className="tira-tapas">
-        {conTapa.map((d) => (
+      <div className="cabeza-fila">
+        <div>
+          <Titulo id="discos-titulo">{t('tituloDiscos')}</Titulo>
+          <p className="bajada">{discosInicio.bajada}</p>
+        </div>
+        <a className="enlace-flecha" href={enlace('discos')}>{t('verDiscos')}</a>
+      </div>
+      <ul className="tarjetas-discos">
+        {lista.map((d) => (
           <li key={d.id}>
-            <a href={enlace('discos')}>
+            <a className="tarjeta-disco" href={enlace('discos')}>
               <Tapa disco={d} />
-              <span className="tira-titulo">{d.titulo}</span>
-              <span className="tira-datos">{d.artista} · {d.anio}</span>
+              <span className="tarjeta-disco-titulo">{d.titulo}</span>
+              <span className="tarjeta-disco-datos">{d.artista}</span>
+              <span className="tarjeta-disco-datos">{d.formato} de {d.anio}</span>
             </a>
           </li>
         ))}
       </ul>
-      <a className="enlace-flecha" href={enlace('discos')}>{t('verDiscos')}</a>
     </section>
   );
 }
 
-// Las clases llevan a su página; el único llamado a escribir es el contacto que sigue.
+// Los textos del rediseño: la frase de cómo son las clases, y al lado de la foto el lugar, los estilos y una reseña.
 function Clases() {
   const t = useTexto();
+  const [resena] = clases.resenas;
   return (
     <section className="seccion contenedor clases-inicio" aria-labelledby="clases-titulo">
-      <Foto archivo="retrato-piano.webp" alt="Retrato en blanco y negro de Lucas junto a un piano, con sombras de hojas en la pared." className="clases-foto" ancho={600} alto={600} />
-      <div>
-        <p className="rotulo">{clases.experiencia}</p>
-        <Titulo id="clases-titulo">{t('tituloClases')}</Titulo>
-        <p>{clases.resumen}</p>
-        <a className="enlace-flecha" href={enlace('clases')}>{t('verClases')}</a>
+      <div className="enunciado">
+        <p className="rotulo">{enunciado.rotulo}</p>
+        <p className="enunciado-texto">{enunciado.texto}</p>
       </div>
-    </section>
-  );
-}
-
-function Contacto() {
-  const t = useTexto();
-  return (
-    <section className="seccion contenedor contacto-inicio" aria-labelledby="contacto-titulo">
-      <div className="contacto-cartel">
-        <p className="rotulo">{contacto.rotulo}</p>
-        <Titulo id="contacto-titulo">{t('tituloContacto')}</Titulo>
-        <p>{contacto.texto}</p>
-        <a className="contacto-correo" href={`mailto:${correo}`}>{correo}</a>
-        <div className="botones">
-          <a className="boton" href={enlace('contacto')}>{t('escribir')}</a>
+      <div className="clases-inicio-cuerpo">
+        <Foto archivo="retrato-piano.webp" alt="Retrato en blanco y negro de Lucas junto a un piano, con sombras de hojas en la pared." className="clases-foto" ancho={600} alto={600} />
+        <div>
+          <Titulo id="clases-titulo">{clasesInicio.titulo}</Titulo>
+          <p className="bajada">{clasesInicio.bajada}</p>
+          <figure className="cita">
+            <blockquote>
+              <p>{resena.texto}</p>
+            </blockquote>
+            <figcaption>{resena.autor}, en Tusclases</figcaption>
+          </figure>
+          <a className="enlace-flecha" href={enlace('clases')}>{t('verClases')}</a>
         </div>
-        <Esquinas />
       </div>
     </section>
   );
@@ -194,14 +202,12 @@ export default function Inicio() {
     <>
       <Portada />
       <Guarda className="contenedor" />
-      <Duo />
       <Suite />
-      <Guarda className="contenedor" />
+      <Duo />
       <Proyectos />
       <Discos />
       <Guarda className="contenedor" />
       <Clases />
-      <Contacto />
     </>
   );
 }

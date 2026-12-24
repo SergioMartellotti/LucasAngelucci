@@ -8,8 +8,13 @@ export const atipico = {
     { nombre: 'Lucas Angelucci', rol: 'piano y arreglos' },
   ],
   lema: 'Tango con flauta y piano: los clásicos del 2×4 con arreglos propios y miradas actuales.',
-  // Resumen para la banda del inicio.
-  resumen: 'Con Paula Di Pardo en flauta y voz. Giras por Europa en 2025, más de veinte funciones en 2026 entre Buenos Aires y Bariloche y un espectáculo propio: «Tango y tarot».',
+  // Para la banda del inicio: quién toca, en una línea, y aparte lo que hicieron.
+  conQuien: 'Con Paula Di Pardo en flauta y voz.',
+  logros: [
+    'Gira por Europa en 2025.',
+    'Más de veinte funciones en 2026, entre Buenos Aires y Bariloche.',
+    'Un espectáculo propio: «Tango y tarot».',
+  ],
   estreno: {
     titulo: 'Flor de Fernet',
     fecha: 'diciembre de 2026',

@@ -51,17 +51,6 @@ export const grupos = [
     }),
   },
   {
-    id: 'cartelContacto',
-    ronda: 2,
-    nombre: 'Contacto en cartel',
-    donde: { pagina: '', selector: '.contacto-cartel' },
-    prueba: 'si',
-    opciones: siNo({
-      no: 'El contacto del inicio en un recuadro liso.',
-      si: 'El contacto del inicio como un cartel fileteado: doble filete, esquinas mordidas y esquineros con volutas.',
-    }),
-  },
-  {
     id: 'pie',
     ronda: 2,
     nombre: 'Pie fileteado',
@@ -229,7 +218,6 @@ export const inicial = {
   cinta: 'no',
   capitalFileteada: 'no',
   remate: 'no',
-  cartelContacto: 'no',
   pie: 'no',
   tercerColor: 'no',
   pintar: 'no',

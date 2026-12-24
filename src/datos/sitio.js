@@ -24,11 +24,8 @@ export const redes = [
 // Lo que dice su Linktree debajo del nombre.
 export const oficios = ['Pianista', 'Compositor', 'Docente'];
 
-// Cierre del inicio: un solo lugar para escribirle, sea por conciertos, el dúo o clases.
-export const contacto = {
-  rotulo: 'Conciertos · Atípico Dúo · arreglos · clases',
-  texto: 'Para contratar a Lucas o al dúo, encargar arreglos o música para teatro, o consultar por clases.',
-};
+// La única línea de créditos de las fotos, en el pie. Faltan los nombres de los fotógrafos.
+export const creditos = 'Fotos de las redes de Lucas y de Atípico Dúo, tapas de Spotify e imágenes de las obras de Alternativa Teatral.';
 
 export const presentacion =
   'Tango, folklore y música de cámara desde Buenos Aires. Toca en Atípico Dúo y en Umbrales Quinteto, compone para piano solo y para sus grupos, arregla y da clases de piano.';

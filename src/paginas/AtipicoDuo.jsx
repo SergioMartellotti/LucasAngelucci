@@ -36,7 +36,6 @@ export default function AtipicoDuo() {
         </div>
         <div className="duo-fotos">
           <Foto archivo="atipico-duo.webp" alt="Lucas Angelucci y Paula Di Pardo, ella con un micrófono, sobre un escenario con luz violeta." ancho={900} alto={680} lazy={false} />
-          <Foto archivo="atipico-bariloche.webp" alt="Selfie de Paula y Lucas frente a un ventanal, con el lago Nahuel Huapi de fondo." ancho={800} alto={874} epigrafe="En Bariloche, 2026." />
         </div>
       </section>
 
@@ -63,29 +62,45 @@ export default function AtipicoDuo() {
         </div>
       </section>
 
-      <section className="seccion contenedor dos-columnas" aria-label="Fechas y disco">
-        <div>
-          <Titulo>{t('tituloRecorrido')}</Titulo>
-          {proximas.length === 0 && <p className="aviso">{t('sinFechas')}</p>}
-          <ol className="recorrido">
-            {recorrido.map((r) => (
+      {/* Las fechas como en el rediseño: una fila por función, con la fecha, qué fue y dónde. */}
+      <section className="seccion contenedor" aria-labelledby="fechas-titulo">
+        <Titulo id="fechas-titulo">Fechas</Titulo>
+        {proximas.length > 0 ? (
+          <ul className="filas">
+            {proximas.map((r) => (
               <li key={r.fecha + r.titulo}>
-                <span className="recorrido-fecha">{r.fecha}</span>
-                <strong>{r.titulo}</strong>
-                <span>{r.lugar}</span>
+                <span className="filas-a">{r.fecha}</span>
+                <span className="filas-b">{r.titulo}</span>
+                <span className="filas-c">{r.lugar}</span>
               </li>
             ))}
-          </ol>
-        </div>
-        <div>
-          <Titulo>Disco</Titulo>
-          <Disco disco={discoPorId('atipico-duo')} />
-        </div>
+          </ul>
+        ) : (
+          <p className="aviso">
+            {t('sinFechas')} <a href={atipico.instagram} target="_blank" rel="noreferrer">Ver el Instagram del dúo</a>
+          </p>
+        )}
+        <h3 className="subtitulo">Funciones hechas</h3>
+        <ul className="filas">
+          {recorrido.map((r) => (
+            <li key={r.fecha + r.titulo}>
+              <span className="filas-a">{r.fecha}</span>
+              <span className="filas-b">{r.titulo}</span>
+              <span className="filas-c">{r.lugar}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="seccion contenedor disco-duo" aria-labelledby="disco-duo-titulo">
+        <Titulo id="disco-duo-titulo">Disco</Titulo>
+        <Disco disco={discoPorId('atipico-duo')} />
       </section>
 
       <section className="seccion contenedor" aria-labelledby="videos-duo-titulo">
         <Titulo id="videos-duo-titulo">{t('tituloVideos')}</Titulo>
-        <div className="grilla-videos">
+        {/* En el celular se ven tres; el resto está en Videos. */}
+        <div className="grilla-videos videos-duo">
           {delDuo.map((v) => <TarjetaVideo key={v.id} video={v} />)}
         </div>
         <a className="enlace-flecha" href={enlace('videos', { c: 'atipico' })}>{t('verTodosVideos')}</a>

@@ -57,7 +57,7 @@ export default function App() {
         {/* Contacto se vuelve a armar si cambia el motivo (?motivo=duo) para que el formulario lo tome. */}
         <Vista key={actual === 'contacto' ? params.toString() : actual} params={params} />
       </main>
-      <Pie />
+      <Pie actual={actual} />
       {MOSTRAR_BOTONERA && (
         <Botonera detalles={detalles} elegir={elegir} reiniciar={reiniciar} probarTodo={probarTodo} pagina={actual} />
       )}

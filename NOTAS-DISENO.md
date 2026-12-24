@@ -37,15 +37,15 @@ Rutas con `#/` (`src/ruta.js`).
 
 | Página | Qué tiene |
 | --- | --- |
-| Inicio | Portada; banda oscura de Atípico Dúo con el video de «Flor de Fernet»; la suite «Un día en la vida»; grupos; tira de tapas; clases (lleva a su página); un solo contacto al final |
+| Inicio | Portada; la suite «Un día en la vida» (movimientos y video con la acuarela); banda oscura de Atípico Dúo con «Flor de Fernet»; grupos; cuatro discos en tarjetas; clases (la frase de cómo son, la foto y una reseña). Sin contacto al final: está el botón de la cabecera |
 | Biografía | Texto largo, retrato en blanco y negro, acuarela, formación y arreglos para otros |
-| Atípico Dúo | Página propia, porque el dúo es lo más importante para él: texto, integrantes, Flor de Fernet, espectáculos, dónde estuvo, el EP y videos |
-| Proyectos | Umbrales Quinteto, Línea H, Yaguii & Luquii, Alexandra Vega, música de cámara, Panambí, Gramonautas, teatro y acompañamiento |
-| Composición | La suite con sus tres movimientos y el video, otras composiciones, arreglos y el Taller de Composición |
+| Atípico Dúo | Página propia, porque el dúo es lo más importante para él: texto, integrantes, una foto, Flor de Fernet, espectáculos, fechas en filas (fecha, qué, dónde), el EP y seis videos (tres en el celular) |
+| Proyectos | Umbrales Quinteto, Línea H, Yaguii & Luquii, Alexandra Vega, música de cámara, Panambí, Gramonautas (video, foto o tapa a media página), música para teatro en banda gris oscura y acompañamiento |
+| Composición | La suite con sus tres movimientos al lado de su video (ya no la tapa sola), otras composiciones, arreglos y el Taller de Composición |
 | Discos | Nueve discos y grabaciones, de 2026 a 2013. Las dos sin tapa llevan una tapa tipográfica |
 | Videos | 32 videos con filtros (Atípico Dúo, obra propia, tango al piano, folklore, académico, rock y otras). `?v=CÓDIGO` pone uno arriba |
-| Clases | Cómo son, temas, dos reseñas de Tusclases y botón de consulta |
-| Contacto | Formulario que arma el correo (el sitio no tiene servidor) y sus redes. `?motivo=duo` o `?motivo=clases` elige el motivo |
+| Clases | Como en el rediseño: para quien empieza y para quien ya toca, temas y estilos con la foto, reseñas de Tusclases y escuelas, danza y canto |
+| Contacto | Formulario que arma el correo (el sitio no tiene servidor) y «Correo y redes», una fila por red. `?motivo=duo` o `?motivo=clases` elige el motivo |
 
 - **El inicio en el celular** es más corto: el nombre va primero y la foto queda cuadrada, encuadrada más abajo para que se vea el torso. Hay tres grupos (la tarjeta de teatro se esconde) y cuatro tapas en dos filas.
 - **Encuadre:** las tarjetas usan `subgrid`, así rótulos, títulos, textos y enlaces quedan a la misma altura en cada fila aunque un rótulo ocupe dos líneas. Va en grupos, espectáculos, videos, obras de teatro, reseñas y tapas.
@@ -69,6 +69,9 @@ Papel (crema y bermellón, la de la versión 1) y Farol (azul noche y ámbar) si
 - **Piazzolla** (`@fontsource-variable/piazzolla`, con tamaño óptico) en títulos y texto. Es de Huerta Tipográfica, Argentina, y se llama así por Astor: el guiño tanguero está en la letra misma.
 - **Josefin Sans** (`@fontsource-variable/josefin-sans`) en rótulos, menú y botones: mayúsculas espaciadas de los años 20.
 
+- **Tomado del rediseño (rama `rediseno`, 24/12/2026):** la cabecera (nombre con un anillo rojo, páginas al medio y el botón rojo «Escribile a Lucas»; debajo de 1180 px, botón «Menú» que abre una hoja), el pie (nombre y lema, páginas en dos columnas, redes y correo, línea de créditos; sin el llamado con foto), el orden del inicio, las tarjetas de discos, los textos de clases, las fechas en filas, los medios grandes de Proyectos y la banda gris del teatro. Todo con las letras, los colores y los filetes de esta versión.
+- **Enlaces alineados:** en Discos los enlaces van al pie de cada disco, y en el teatro las obras usan `subgrid`, así quedan a la misma altura en toda la fila.
+
 ## La botonera de detalles tangueros
 
 Botón «Detalles tangueros», abajo a la derecha. En el celular es un botón redondo y el panel sube desde abajo. Los datos están en `src/detalles.js` (grupos, `inicial` y `MOSTRAR_BOTONERA`) y el panel en `src/componentes/Botonera.jsx`.
@@ -87,7 +90,6 @@ Botón «Detalles tangueros», abajo a la derecha. En el celular es un botón re
 | Cinta en la portada | Los oficios en una cinta roja con puntas de cola de golondrina y dos filetes |
 | Capital fileteada | La inicial de la biografía en una tablita con doble filete y sombra de letrista |
 | Remate al final de los textos | El corazón de la guarda cierra la biografía y el texto del dúo |
-| Contacto en cartel | El contacto del inicio como un cartel fileteado, con esquinas mordidas y esquineros |
 | Pie fileteado | El pie enmarcado como una tabla de carro: doble filete claro, esquineros y piedras rojas |
 | Tercer color del filete | Ninguno · Amarillo · Celeste, para las luces de las hojas y los filetes finos |
 | Filetes que se pintan | Cada guarda se abre desde la piedra al aparecer en pantalla (quieta si se pide menos movimiento) |

@@ -31,8 +31,9 @@ export default function Composicion() {
         <p>Compone para piano solo y para sus grupos, y arregla tango, folklore y canción para distintas formaciones.</p>
       </EncabezadoPagina>
 
+      {/* Como en el rediseño: el video de la suite (con la acuarela de tapa) en lugar de la tapa sola,
+          así no aparece dos veces lo mismo. */}
       <section className="contenedor suite suite-pagina" aria-labelledby="suite-titulo">
-        <img className="suite-tapa" src={img(suite.tapa)} alt="Tapa de «Un día en la vida»: acuarela de un pianista inclinado sobre el teclado." width="480" height="480" />
         <div className="suite-texto">
           <p className="rotulo">{suite.subtitulo} · {suite.anio}</p>
           <Titulo id="suite-titulo">{suite.titulo}</Titulo>
@@ -46,14 +47,11 @@ export default function Composicion() {
               </li>
             ))}
           </ol>
-          <a className="boton" href={suite.spotify} target="_blank" rel="noreferrer">{t('escuchar')} en Spotify</a>
+          <div className="botones">
+            <a className="boton" href={suite.spotify} target="_blank" rel="noreferrer">{t('escuchar')} en Spotify</a>
+          </div>
         </div>
-      </section>
-
-      <section className="seccion contenedor" aria-label="Video de la suite">
-        <div className="video-centrado">
-          <Video video={videoPorId(suite.video)} grande />
-        </div>
+        <Video video={videoPorId(suite.video)} poster={img('acuarela-piano.webp')} posicion="50% 42%" />
       </section>
 
       <Guarda className="contenedor" />

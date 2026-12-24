@@ -26,10 +26,11 @@ function Proyecto({ p }) {
           </p>
         )}
       </div>
+      {/* Como en el rediseño: primero el video, después la foto y si no, la tapa del disco, a media página. */}
       <div className="proyecto-medio">
-        {p.foto && <Foto archivo={p.foto} alt={p.alt} />}
-        {!p.foto && video && <Video video={video} />}
-        {!p.foto && !video && disco && (
+        {video && <Video video={video} />}
+        {!video && p.foto && <Foto archivo={p.foto} alt={p.alt} />}
+        {!video && !p.foto && disco && (
           <a className="proyecto-disco" href={enlace('discos')}>
             <Tapa disco={disco} />
             <span>«{disco.titulo}», {disco.anio}</span>
@@ -55,20 +56,23 @@ export default function Proyectos() {
 
       <Guarda className="contenedor" />
 
-      <section className="seccion contenedor" aria-labelledby="teatro-titulo">
-        <Titulo id="teatro-titulo">Teatro</Titulo>
-        <div className="grilla-teatro">
-          {teatro.map((o) => (
-            <article key={o.id} className="obra">
-              <img src={img(o.imagen)} alt={o.alt} loading="lazy" />
-              <p className="rotulo">{o.anio} · {o.rol}</p>
-              <h3>{o.titulo}</h3>
-              <p>{o.texto}</p>
-              <a className="enlace-chico" href={o.url} target="_blank" rel="noreferrer">
-                En Alternativa Teatral <span aria-hidden="true">↗</span>
-              </a>
-            </article>
-          ))}
+      {/* Música para teatro en una banda gris oscura, como en el rediseño. */}
+      <section className="banda-teatro" aria-labelledby="teatro-titulo">
+        <div className="contenedor">
+          <Titulo id="teatro-titulo">Música para teatro</Titulo>
+          <div className="grilla-teatro">
+            {teatro.map((o) => (
+              <article key={o.id} className="obra">
+                <img src={img(o.imagen)} alt={o.alt} loading="lazy" />
+                <p className="rotulo">{o.anio} · {o.rol}</p>
+                <h3>{o.titulo}</h3>
+                <p>{o.texto}</p>
+                <a className="enlace-chico" href={o.url} target="_blank" rel="noreferrer">
+                  Ver la obra en Alternativa Teatral <span aria-hidden="true">↗</span>
+                </a>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 

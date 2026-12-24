@@ -56,19 +56,20 @@ export default function Contacto({ params }) {
           <p className="formulario-nota">Se abre tu programa de correo con el mensaje listo para mandar a {correo}.</p>
         </form>
 
+        {/* Como en el rediseño: el correo grande y una fila por red, con el nombre y la cuenta. */}
         <div className="contacto-datos">
-          <Titulo>Directo</Titulo>
-          <a className="cierre-correo" href={`mailto:${correo}`}>{correo}</a>
-          <ul className="lista-datos">
+          <Titulo>Correo y redes</Titulo>
+          <a className="contacto-correo" href={`mailto:${correo}`}>{correo}</a>
+          <ul className="lista-redes">
             {redes.map((r) => (
               <li key={r.id}>
-                <strong>{r.nombre}</strong>
-                <a href={r.url} target="_blank" rel="noreferrer">{r.usuario}</a>
+                <span>{r.nombre}</span>
+                <a href={r.url} target="_blank" rel="noreferrer">{r.usuario} <span aria-hidden="true">↗</span></a>
               </li>
             ))}
             <li>
-              <strong>Atípico Dúo</strong>
-              <a href={atipico.instagram} target="_blank" rel="noreferrer">@atipicoduo</a>
+              <span>Atípico Dúo</span>
+              <a href={atipico.instagram} target="_blank" rel="noreferrer">@atipicoduo <span aria-hidden="true">↗</span></a>
             </li>
           </ul>
         </div>
